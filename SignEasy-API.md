@@ -3,36 +3,15 @@
 A registered client application is required to access the API endpoints
 protected by OAuth2.
 
-#### Create a client application
-Client application can be created only using a browser. It is not possible to
-create client application using any other mechanism.
-
-Visit [`create new client`](https://developer.signeasy.io/oauth2/clients/new)
-URI from browser. Browser responds with a page:
-
-![alt Create new client page](docs/images/create-new-client.png)
-
-`Name` is a required field. Provide a value which helps identify the client
-application.
-
-`Description` is an optional field. Provide a detailed description of the
-client application.
-
-`Redirect URIs` is a required field. Provide a list of URIs delimited by
-space or tab or newline. This is the URI to which the user will be redirected
-after user takes action on authorization page. `REDIRECT_URI` in rest of the
-document has to match one of the URI provided for this field.
-
 #### Client ID & Client Secret
-Once the client application is created successfully, server redirects to
 
-![alt Client application details page](docs/images/client-detail.png)
-
-`Client ID` & `Client Secret` are the important attributes required for all
+`Client ID`, `Client Secret`, `Redirect URI` are the important attributes required for all
 further requests in generating authorization token.
 
 `Client ID` will be represented as `CLIENT_ID` & `Client Secret` as
 `CLIENT_SECRET` in the rest of this document.
+
+`Redirect URI` will be represented as `REDIRECT_URI` in the rest of this document.
 
 Substitute these values for your client, in working out the rest of
 the document.
@@ -41,13 +20,13 @@ the document.
 
 #### Request user authorization
 To request authorization for user's resources, redirect user to the
-[authorization page](https://developer.signeasy.io/oauth2/authorize?response_type=code&client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=pending:read) at:
+[authorization page](https://api-ext.getsigneasy.com/oauth2/authorize?response_type=code&client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=pending:read) at:
 ```
-https://developer.signeasy.io/oauth2/authorize?response_type=code&client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=pending:read
+https://api-ext.getsigneasy.com/oauth2/authorize?response_type=code&client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=pending:read
 ```
 
 A prompt is presented to authorize the client application:
-![alt Authorization page](docs/images/client-authorization.png)
+![alt Authorization page](https://s3.amazonaws.com/wiki.developer.getsigneasy.com/authorization.png)
 
 #### Authorization redirection
 If user approves authorization request, then the user is redirected to
