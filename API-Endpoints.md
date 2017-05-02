@@ -1,4 +1,5 @@
-#####  Base URL for prod server - [https://api-ext.getsigneasy.com/v1](https://api-ext.getsigneasy.com/v1)
+#####  Base URL for prod server
+`https://api-ext.getsigneasy.com/v1`
 
 **Fetching files**
 
