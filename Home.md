@@ -1,1 +1,7 @@
-Welcome to the Himalaya-Doc-Writer wiki!
+## SignEasy Developer API Documentation:
+
+## [OAuth2 based Authentication](https://github.com/signeasy/Himalaya-Doc-Writer/wiki/Authentication)
+
+## [OAuth2 Scopes](https://github.com/signeasy/Himalaya-Doc-Writer/wiki/OAuth2-Scopes)
+
+## [API Endpoints](https://github.com/signeasy/Himalaya-Doc-Writer/wiki/API-Endpoints)
