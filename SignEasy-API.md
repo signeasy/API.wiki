@@ -1,3 +1,5 @@
+## OAuth2 based Authentication
+
 ### Client Applications
 
 A registered client application is required to access the API endpoints
