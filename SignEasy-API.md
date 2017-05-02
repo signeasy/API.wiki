@@ -5,13 +5,16 @@ protected by OAuth2.
 
 #### Client ID & Client Secret
 
-`Client ID`, `Client Secret`, `Redirect URI` are the important attributes required for all
+`Client ID`, `Client Secret`, `Redirect URI`, `Scope` are the important attributes required for all
 further requests in generating authorization token.
 
-`Client ID` will be represented as `CLIENT_ID` & `Client Secret` as
-`CLIENT_SECRET` in the rest of this document.
+`Client ID` will be represented as `CLIENT_ID`
 
-`Redirect URI` will be represented as `REDIRECT_URI` in the rest of this document.
+`Client Secret` as `CLIENT_SECRET`
+
+`Redirect URL` will be represented as `REDIRECT_URI`
+
+`Scope` will be represented as `SCOPE_STRING` in the rest of this document.
 
 Substitute these values for your client, in working out the rest of
 the document.
@@ -20,9 +23,9 @@ the document.
 
 #### Request user authorization
 To request authorization for user's resources, redirect user to the
-[authorization page](https://api-ext.getsigneasy.com/oauth2/authorize?response_type=code&client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=pending:read) at:
+[authorization page](https://api-ext.getsigneasy.com/oauth2/authorize?response_type=code&client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=SCOPE_STRING) at:
 ```
-https://api-ext.getsigneasy.com/oauth2/authorize?response_type=code&client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=pending:read
+https://api-ext.getsigneasy.com/oauth2/authorize?response_type=code&client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=SCOPE_STRING
 ```
 
 A prompt is presented to authorize the client application:
@@ -42,7 +45,7 @@ If user denies authorization request, then the user is redirected to
 `REDIRECT_URI` with `error` query parameter set to `access_denied`. Redirection
 URI along with query parameter will look like:
 ```
-http://localhost/oauth2/authorized?error=access_denied
+${REDIRECT_URI}?error=access_denied
 ```
 
 ### Access Token
@@ -52,7 +55,7 @@ Authorization grant code should be used by the client application to acquire
 an authorization token. Authorization token is the final token that can be used
 to access restricted resources.
 
-A `POST` request at `https://api.signeasy.io/oauth2/token` with the following
+A `POST` request at `https://api-ext.signeasy.io/oauth2/token` with the following
 query parameters should be used to acquire an authorization token:
 * `client_id` - `CLIENT_ID`
 * `client_secret` - `CLIENT_SECRET`
@@ -62,7 +65,7 @@ query parameters should be used to acquire an authorization token:
 
 Request URI will look like:
 ```
-https://api.signeasy.io/oauth2/token?client_id=CLIENT_ID&client_secret=CLIENT_SECRET&redirect_uri=REDIRECT_URI&grant_type=authorization_code&code=GRANT_CODE
+https://api-ext.getsigneasy.com/oauth2/token?client_id=CLIENT_ID&client_secret=CLIENT_SECRET&redirect_uri=REDIRECT_URI&grant_type=authorization_code&code=GRANT_CODE
 ```
 Server responds with authorization token (`access_token`), scope for which token
 is applicable (`scope`), token type (`token_type`), duration after which token
