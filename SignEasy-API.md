@@ -1,1 +1,0 @@
-Welcome to SignEasy API Documentation.
