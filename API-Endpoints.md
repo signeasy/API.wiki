@@ -354,10 +354,6 @@ Retrieve information about all the draft files of a user.
 Retrieve information about all the pending files of a user, including all the pending files where s/he is the owner and recipient
 This API returns a response irrespective of whether the pending file is complete, incomplete, canceled or recipient_declined. 
 
-**Requires** 
-
-Authorization Header. 
-
 `GET /files/pending/`
 
 *Success* -
@@ -447,10 +443,6 @@ Authorization Header.
 
 Retrieve information about a pending file of a user with id `pending_file_id`
 
-**Requires** 
-
-Authorization Header. 
-
 `GET /files/pending/69`
 
 *Success* -
@@ -501,10 +493,6 @@ Authorization Header.
 
 Download the actual file contents of file with `id`
 
-**Requires** 
-
-Authorization Header or hashed authentication.
-
 **Optional**
 form fields - 
 
@@ -546,19 +534,6 @@ X-last-modified-time: 1474871421
     "message": "File not found"
 }
 ```
-
-
-#### v3 comparison
-
-Replaces - 
-- get_user_file.php
-
-Changes - 
-
-1. gzip is the default compression of files
-2. The transfer of the file is chunked, so you won't find the length of the response in the headers. Chunked transfer enables the client to start processing the data as soon as it arrives
-3. Content-Type would be `application/pdf` instead of `application/octet-stream`
-4. These headers are not sent anymore - `Content-Description`, `Content-Disposition`, `X-SE-file-id`, `X-SE-filename-display`, `X-SE-created-time`, `X-SE-modified-time`, `X-SE-checksum`, `Content-Length`
 
 ---
 
@@ -603,9 +578,6 @@ Rename a file.
 
 Send in the new name as a form parameter. 
  
-**Requires** 
-- Authorization Header
-
 form fields - 
 
 - name (str) - New name of the file (make sure you include extension of the file)
