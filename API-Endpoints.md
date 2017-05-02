@@ -55,111 +55,6 @@
 ```
 ---
 
----
-### <a name="get_files"></a>GET /files
-
-Retreives all the files of a user.
-
-`GET /files`
-
-*Success* - 
-
-```json
-{
-    "count": 5,
-    "draft": {
-        "count": 2,
-        "files": [
-            {
-                "created_time": 1408950164,
-                "file_size": 148838,
-                "id": 1171,
-                "last_modified_time": 1408950164,
-                "name": "H000180CM010780_.pdf"
-            },
-            {
-                "created_time": 1408951783,
-                "file_size": 502169,
-                "id": 1177,
-                "last_modified_time": 1408951783,
-                "name": "Try it now - demo.pdf"
-            }
-        ]
-    },
-    "original": {
-        "count": 2,
-        "files": [
-            {
-                "created_time": 1408948557,
-                "id": 3114300,
-                "last_modified_time": 1408948477,
-                "name": "H000180CM010780_.pdf"
-            },
-            {
-                "created_time": 1408947448,
-                "id": 3114298,
-                "last_modified_time": 1408947448,
-                "name": "Try it now - demo.pdf"
-            }
-        ]
-    },
-    "signed": {
-        "count": 1,
-        "files": [
-            {
-                "created_time": 1409296771,
-                "checksum": "bc3dc717816e9ef027600c57b8373d5fc50fe72d2b746d9",
-                "id": 1085102,
-                "last_modified_time": 1409296771,
-                "name": "H000180CM010780_.pdf",
-                "public_identifier": "9Bu9ULkQboiY2uB9Ff7Iig=="
-            }
-        ]
-    }
-    "pending": {
-        "count": 1,
-        "files": [
-            {
-                "created_time": 1439375702,
-                "id": 46,
-                "is_ordered": 1,
-                "last_modified_time": 1439375711,
-                "name": "a new file.pdf",
-                "next": null,
-                "owner_email": "pg@getsigneasy.com",
-                "owner_first_name": "",
-                "owner_last_name": "",
-                "owner_company": "",
-                "recipients": [
-                    {
-                        "created_time": 1439375703,
-                        "email": "pg+testing@getsigneasy.com",
-                        "first_name": "P",
-                        "last_name": "G",
-                        "last_modified_time": 1439375703,
-                        "order_id": 1,
-                        "recipient_id": 65,
-                        "status": "not_viewed"
-                    },
-                    {
-                        "created_time": 1439375703,
-                        "email": "pg+test@getsigneasy.com",
-                        "first_name": null,
-                        "last_name": null,
-                        "last_modified_time": 1439375703,
-                        "order_id": 2,
-                        "recipient_id": 64,
-                        "status": "not_viewed"
-                    }
-                ],
-                "status": "canceled"
-            }
-        ]
-    }
-}
-```
-
----
 ### <a name="get_originals"></a>GET /files/original
 
 Retrieve information about all the original file of a user.
@@ -316,39 +211,8 @@ Retrieve information about a original file of a user with id `signed_file_id`
 	},
 	"public_identifier": "E740MX4j3vFOobTo7iWLZQ=="
 }
-```
 
 ---
-### <a name="get_drafts"></a>GET /files/draft
-
-Retrieve information about all the draft files of a user. 
-
-`GET /files/draft/`
-
-*Success* -
-
-```json
-{
-    "count": 2,
-    "files": [
-        {
-            "created_time": 1408950195,
-            "file_size": 149176,
-            "id": 1172,
-            "last_modified_time": 1408951729,
-            "name": "H00018.pdf"
-        },
-        {
-            "created_time": 1408951192,
-            "file_size": 148840,
-            "id": 1175,
-            "last_modified_time": 1408951192,
-            "name": "H000180C.pdf"
-        }
-    ]
-}
-```
-
 ### <a name="get_pendings"></a>GET /files/pending
 
 Retrieve information about all the pending files of a user, including all the pending files where s/he is the owner and recipient
@@ -489,7 +353,7 @@ Retrieve information about a pending file of a user with id `pending_file_id`
 
 
 ---
-### <a name="download_file"></a>GET /files/(original/signed/draft/pending)/<:id>/download/
+### <a name="download_file"></a>GET /files/(original/signed/pending)/<:id>/download/
 
 Download the actual file contents of file with `id`
 
@@ -498,7 +362,7 @@ form fields -
 
 - attachment (bool) - If the download should be as an attachment. If true, then the Content-Disposition would be `attachment` and filename would be present in the headers for the browser to pick up.
 
-`GET files/draft/1172/download/`
+`GET files/original/1172/download/`
 
 *Success* -
 Stream of file content
@@ -599,82 +463,7 @@ Status code - 204, no response body.
 }
 ```
 
-#### v3 comparison
-
-Replaces - 
-- rename_user_file.php
-
 ---
-
-### <a name="put_draft"></a>PUT /files/draft/<:id>
-Update a draft file. Use this API to either rename a draft file or update the contents of a draft file. 
- 
-**Requires** 
-- Authorization Header
-
-**Optional**
-
-form fields - 
-
-- name (str) - New name of the file (make sure you include extension of the file)
-- file (actual file) - Actual file to be uploaded
-- file_last_modified_time - The `modified_time` of the file after a GET /files/draft/<:id> is called
-- size - File size
-
-
-`PUT /files/draft/631`
-with form fields - 
-
-1. name -> "Testing only Name change.pdf"
-
-*Success* - 
-
-Status code - 200, 
-```json
-{
-    "created_time": 1403594199,
-    "file_size": 3412,
-    "id": 631,
-    "last_modified_time": 1413799907,
-    "name": "Testing only Name change.pdf"
-}
-```
-
-**Failures** - Status code will be 200 in these cases. 
-
-- User is not allowed to upload draft
-```json
-{
-    "error_code": "user_not_pro",
-    "message": "Basic users are not allowed to sync drafts"
-}
-```
-
-- Draft copy is stale. 
-```json
-{
-    "error_code": "stale_copy",
-    "message": "Draft outdated. Please update the file"
-}
-```
-
-#### v3 comparison
-
-Replaces - 
-- upload_draft_file.php
-- rename_user_file.php
-
-Changes - 
-
-1. Compression of the uploaded file is specified through request headers and not specific form fields
-2. `file_name` is renamed to `name`
-3. `file_size` is renamed to `size`
-4. zip compression is discarded in favor of gzip
-5. No need to manually send the extension. The file extension is extracted from the file name. 
-6. No need to manually send both compressed file size and actual file size. The server automatically detects the compressed file size and returns appropriate response if decompression is unsuccessful. 
-
----
-
 ### <a name="consolidated_delete"></a>DELETE /files/
 Delete multiple files of any type at once. 
 Note that there is no option to delete a pending file. Only Cancel. 
@@ -685,7 +474,6 @@ Note that there is no option to delete a pending file. Only Cancel.
 Form fields or Query string (Optional)
 - signed (comma separated list): list of signed file ids to be deleted, separated by commas
 - original (comma separated list): list of original file ids to be deleted, separated by commas
-- draft (comma separated list): list of draft file ids to be deleted, separated by commas
 
 `DELETE /files/`
 
@@ -693,7 +481,6 @@ with original as 1085509, 1085510, 1085511
 
 signed as 10855, 10855, 10855
 
-draft as 1009, 110, 1011
 
 *Success* - 
 
@@ -714,7 +501,7 @@ Replaces -
 ---
 
 
-### <a name="delete_file"></a>DELETE /files/(original/signed/draft)/<:id>
+### <a name="delete_file"></a>DELETE /files/(original/signed)/<:id>
 Delete a file. 
 
 **Requires** 
@@ -740,7 +527,7 @@ Replaces -
 
 ---
 
-### <a name="multi_delete_file"></a>DELETE /files/(original/signed/draft)/
+### <a name="multi_delete_file"></a>DELETE /files/(original/signed)/
 Delete multiple files at once. 
 
 **Requires** 
@@ -780,7 +567,6 @@ Delete multiple files of any type at once.
 Form fields or Query string (Optional)
 - signed (comma separated list): list of signed file ids to be deleted, separated by commas
 - original (comma separated list): list of original file ids to be deleted, separated by commas
-- draft (comma separated list): list of draft file ids to be deleted, separated by commas
 
 `POST /files/delete`
 
@@ -788,7 +574,6 @@ with original as 1085509, 1085510, 1085511
 
 signed as 10855, 10855, 10855
 
-draft as 1009, 110, 1011
 
 *Success* - 
 
@@ -808,7 +593,7 @@ Replaces -
 
 ---
 
-### <a name="post_delete_file"></a>POST /files/(original/signed/draft)/delete
+### <a name="post_delete_file"></a>POST /files/(original/signed)/delete
 Delete multiple files at once. 
 
 **Requires** 
@@ -904,79 +689,6 @@ Changes -
 5. Compression of the uploaded file is specified through request headers and not specific form fields
 
 ---
-### <a name="post_draft"></a>POST /files/draft/
-
-Create a new draft file. Note that this API cannot be used to update an existing draft file. This is to only create a new draft file.
-
-For ios version greater and equal to 5.7.3 and android version greater and equal to 4.2.0 and webapp version greater and equal to 2.2.5, draft sync is enabled for all types of users.
-
-**Requires**
-- Authorization Header
-
-Form fields
-- name (str): Display name of the file (make sure you include extension of the file.)
-- size (int): Size of the file being uploaded
-- file (actual file): The actual file being imported
-
-
-**Optional, but recommended**
-- version - The version of the app
-- platform - ios, android, webapp
-
-The file can be gzip compressed and uploaded to speed up the upload. Make sure you set the Content-Encoding header as 'gzip' for the server to recognize the compression. If you do not pass any Content-Encoding header, the server assumes a uncompressed file upload. 
-
-`POST /files/draft/`
-with 
-name - PSC.pdf
-size - 23423
-file - actual_file
-
-*Success* - 
-
-```json
-{
-    "created_time": 1413798685,
-    "file_size": 23423,
-    "id": 644,
-    "last_modified_time": 1413798685,
-    "name": "PSC.pdf"
-}
-
-```
-
-**Failures** - Status code will be 200 in these cases. 
-
-- If user is not pro, draft sync is not allowed. 
-```json
-{
-    "error_code": "user_not_pro",
-    "message": "Basic users are not allowed to sync drafts"
-}
-```
-- If a draft with the same name already exists
-```json
-{
-    "error_code": "filename_exists",
-    "message": "There is already a file with the same name. Please use a different name."
-}
-```
-
-#### v3 comparison
-
-Replaces - 
-- v3/upload_draft_file.php
-
-Changes - 
-
-1. Updating an existing draft with a newer copy is not allowed in POST /files/draft/. This is because, POST calls are meant to create a new resource and not update and existing one. Use PUT /files/draft/<:draft_file_id> if you want to update an existing draft file. 
-2. `file_name` is renamed to `name`
-3. `file_size` is renamed to `size`
-4. zip compression is discarded in favor of gzip
-5. No need to manually send the extension. The file extension is extracted from the file name. 
-6. No need to manually send both compressed file size and actual file size. The server automatically detects the compressed file size and returns appropriate response if decompression is unsuccessful. 
-7. Compression of the uploaded file is specified through request headers and not specific form fields
-
----
 ### <a name="post_signed"></a>POST /files/signed/
 
 Create a new signed file. 
@@ -989,8 +701,8 @@ Form fields
 - size (int): Size of the file being uploaded
 - file (actual file): The actual file being imported
 - platform (str): ios, android, webapp...
-- source_file_type (str): draft, original, guest (Specifies that the file was finalized from draft state or original state or guest state)
-- source_file_id (int): original_file_id or draft_file_id (Make sure that you are using the corresponding source_file_type). If the client hasn't stored the draft file id, use -1 as the id. The server will search for the corresponding source file and use it. This applies to only draft file type and not original file type. 
+- source_file_type (str): original, guest (Specifies that the file was finalized from draft state or original state or guest state)
+- source_file_id (int): original_file_id (Make sure that you are using the corresponding source_file_type). If the client hasn't stored the draft file id, use -1 as the id. The server will search for the corresponding source file and use it. This applies to only draft file type and not original file type. 
 - parent_file_id (int): Not a required field. Use this to specify the original file id of a draft file which is being finalized. Note that, even if the parent_file_id is deleted it can be used here. 
 
 The file can be gzip compressed and uploaded to speed up the upload. Make sure you set the Content-Encoding header as 'gzip' for the server to recognize the compression. If you do not pass any Content-Encoding header, the server assumes a uncompressed file upload. 
