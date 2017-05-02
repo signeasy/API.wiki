@@ -6,10 +6,10 @@ an authorization token created using a scope can only be used to access the
 said URIs (endpoints).
 
 Scopes defined by this implementation of OAuth2 provider are:
-* [`pending:read`](#pendingread)
-* [`pending:create`](#pendingcreate)
-* [`pending:update`](#pendingupdate)
-* [`pending:download`](#pendingdownload)
+* [`rs:read`](#pendingread)
+* [`rs:create`](#pendingcreate)
+* [`rs:update`](#pendingupdate)
+* [`rs:download`](#pendingdownload)
 * [`original:read`](#originalread)
 * [`original:create`](#originalcreate)
 * [`original:update`](#originalupdate)
@@ -23,17 +23,17 @@ A registered client application can request for any of the scopes mentioned.
 Grant request page presented to the user will list each of the scope with
 the description of the scope being requested by the client application.
 
-### `pending:read`
+### `rs:read`
 ```
 GET /files/pending
 GET /files/pending/<id>
 GET /files/pending/status
 ```
-### `pending:create`
+### `rs:create`
 ```
 POST /files/pending
 ```
-### `pending:update`
+### `rs:update`
 ```
 POST /files/pending/<:id>/decline
 POST /files/pending/<:id>/cancel
@@ -42,7 +42,7 @@ POST /files/pending/<:id>/finalize/annotation
 POST /files/pending/<:id>/finalize
 ```
 
-### `pending:download`
+### `rs:download`
 ```
 GET /files/pending/<:id>/download/
 ```
@@ -123,9 +123,3 @@ POST /files/signed/delete
 ```
 GET /user
 ```
-
-## TODO
-Following scopes are not implemented right now, but will be implemented in
-future:
-* `admin:create` - create a new user account & add to a team.
-* `admin:provision` - assign a license to an existing user account.
