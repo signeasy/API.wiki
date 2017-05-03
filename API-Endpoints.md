@@ -1,7 +1,8 @@
-#####  Base URL for prod server
+#####  Base URL 
 `https://api-ext.getsigneasy.com/v1`
 
 **Fetching files**
+These methods will return a list of all the documents in the account.
 
 - [GET /files](#get_files)
 - [GET /files/original](#get_originals)
@@ -12,24 +13,25 @@
 - [GET /files/pending/<:id>](#get_pending)
 
 **Downloading files**
+Use these methods to download your documents 
 
 - [GET /files/original/<:id>/download/](#download_file)
 - [GET /files/signed/<:id>/download/](#download_file)
 - [GET /files/pending/<:id>/download/](#download_file)
 
 **Creating files**
+These methods help you to import documents into your account
 
 - [POST /files/original/](#post_original)
-- [POST /files/signed/](#post_signed)
-- [POST /files/signed/<:id>/reimport](#reimport_file)
-- [POST /files/original/google](#post_original_google)
 
 **Updating files**
+These methods lets you rename your documents 
 
 - [PUT /files/original/<:id>](#put_original)
 - [PUT /files/signed/<:id>](#put_signed)
 
 **Deleting files**
+Delete your documents from your account. Your documents would be permanently deleted and this action is irreversible. 
 
 - [DELETE /files](#consolidated_delete) 
 - [DELETE /files/original/<:id>](#delete_file) 
@@ -38,13 +40,13 @@
 - [DELETE /files/signed/](#multi_delete_file) 
 
 **Pending file Actions**
+These APIs help you to manage your signature requests
+
 - [GET /files/pending/status](#get_pending_status)
 - [POST /files/pending](#post_pending)
 - [POST /files/pending/<:id>/decline](#pending_decline)
 - [POST /files/pending/<:id>/cancel](#pending_cancel)
 - [POST /files/pending/<:id>/remind](#pending_remind)
-- [POST /files/pending/<:id>/finalize/annotation](#pending_annotate)
-- [POST /files/pending/<:id>/finalize](#pending_finalize)
 
 ---
 ### API return codes
@@ -385,15 +387,13 @@ Transfer-Encoding →chunked
 
 Make sure you handle the compressed file body (gzip). You can request a decompressed file by setting `Accept-Encoding` header to `deflate`. 
 
-In case of pending file an extra Header param is available, which contains the unix timestamp of when that file was last changed can be used for detecting stale file in RS flow.
-
 ```
 X-last-modified-time: 1474871421
 ```
 
 **Failures** 
 
-1. When the file is not present in the server storage. Status code will be 200
+1. When the file is not present. Status code will be 200
 
 ```json
 {
@@ -495,12 +495,6 @@ Status code - 204, no response body.
 - If a file with the id is not present, a 401 is returned as the API assumes the user is trying to delete a file that he doesn't have access to. 
 
 In both the cases, the execution stops and even the valid files are not deleted. 
-
-#### v3 comparison
-
-Replaces - 
-- delete_user_file.php
-
 ---
 
 
@@ -521,13 +515,6 @@ Status code - 204, no response body.
 
 - If user doesn't have access to a particular file, a 401 is returned
 - If a file with the id is not present, a 401 is returned as the API assumes the user is trying to delete a file that he doesn't have access to. 
-
-
-#### v3 comparison
-
-Replaces - 
-- delete_user_file.php
-
 ---
 
 ### <a name="multi_delete_file"></a>DELETE /files/(original/signed)/
@@ -553,12 +540,6 @@ Status code - 204, no response body.
 - If a file with the id is not present, a 401 is returned as the API assumes the user is trying to delete a file that he doesn't have access to. 
 
 In both the cases, the execution stops and even the valid files are not deleted. 
-
-#### v3 comparison
-
-Replaces - 
-- delete_user_file.php
-
 ---
 
 ### <a name="post_consolidated_delete"></a>POST /files/delete
@@ -588,12 +569,6 @@ Status code - 204, no response body.
 - If a file with the id is not present, a 401 is returned as the API assumes the user is trying to delete a file that he doesn't have access to. 
 
 In both the cases, the execution stops and even the valid files are not deleted. 
-
-#### v3 comparison
-
-Replaces - 
-- delete_user_file.php
-
 ---
 
 ### <a name="post_delete_file"></a>POST /files/(original/signed)/delete
@@ -617,12 +592,6 @@ Status code - 204, no response body.
 
 - If user doesn't have access to a particular file, a 401 is returned
 - If a file with the id is not present, a 401 is returned as the API assumes the user is trying to delete a file that he doesn't have access to. 
-
-#### v3 comparison
-
-Replaces - 
-- delete_user_file.php
-
 ---
 
 ### <a name="post_original"></a>POST /files/original/
@@ -675,297 +644,6 @@ file - actual_file
 {
     "error_code": "file_conversion_failure",
     "message": "File could not be converted to PDF."
-}
-```
-
-#### v3 comparison
-
-Replaces - 
-- v3/import_file_in_app.php
-
-Changes - 
-
-1. `file_name` is renamed to `name`
-2. `file_size` is renamed to `size`
-3. zip compression is discarded in favor of gzip
-4. No need to manually send the extension. The file extension is extracted from the file name. 
-5. Compression of the uploaded file is specified through request headers and not specific form fields
-
----
-### <a name="post_signed"></a>POST /files/signed/
-
-Create a new signed file. 
-
-**Requires**
-- Authorization Header
-
-Form fields
-- name (str): Display name of the file (make sure you include extension of the file.)
-- size (int): Size of the file being uploaded
-- file (actual file): The actual file being imported
-- platform (str): ios, android, webapp...
-- source_file_type (str): original, guest (Specifies that the file was finalized from draft state or original state or guest state)
-- source_file_id (int): original_file_id (Make sure that you are using the corresponding source_file_type). If the client hasn't stored the draft file id, use -1 as the id. The server will search for the corresponding source file and use it. This applies to only draft file type and not original file type. 
-- parent_file_id (int): Not a required field. Use this to specify the original file id of a draft file which is being finalized. Note that, even if the parent_file_id is deleted it can be used here. 
-
-The file can be gzip compressed and uploaded to speed up the upload. Make sure you set the Content-Encoding header as 'gzip' for the server to recognize the compression. If you do not pass any Content-Encoding header, the server assumes a uncompressed file upload. 
-
-`POST /files/signed/`
-
-
-- name - PSC.pdf
-- size - 23423
-- file - actual_file
-- source_file_type - draft
-- source_file_id - 644
-
-*Success* - 
-
-```json
-{
-    "checksum": "0ca48710f5006f96ee549954f1e80ac3c88585e294a53ce627173ba057960922",
-    "created_time": 1413980922,
-    "id": 1084642,
-    "last_modified_time": 1413980922,
-    "name": "PSC.pdf"
-}
-```
-
-If you try to create another signed file with the same draft file 
-
-`POST /files/signed/`
-
-- name - PSC.pdf
-- size - 23423
-- file - actual_file
-- source_file_type - draft
-- source_file_id - 644
-
-*Failure*
-
-```json
-{
-    "error_code": "draft_deleted",
-    "message": "Draft is deleted on another device, please refresh the file list"
-}
-```
-
-If you try to create a signed file with a draft/original file that the logged in user does not have access to,
-
-`POST /files/signed/`
-
-
-- name - PSC.pdf
-- size - 23423
-- file - actual_file
-- source_file_type - draft
-- source_file_id - 666
-
-*Failure*
-
-```json
-{
-    "error_code": "draft_file_unauthorized",
-    "message": "User does not have access to the draft file"
-}
-```
-
-If you try to create a signed file with a parent file that the logged in user does not own. 
-
-`POST /files/signed/`
-
-
-- name - PSC.pdf
-- size - 23423
-- file - actual_file
-- source_file_type - draft
-- source_file_id - 666
-- parent_file_id - 0000
-
-*Failure*
-
-```json
-{
-    "error_code": "parent_file_unauthorized",
-    "message": "User does not have access to the parent file"
-}
-```
-
-A successful finalization of a original file - 
-
-`POST /files/signed/`
-
-
-- name - sf3.pdf
-- size - 233
-- file - actual_file
-- source_file_type - original
-- source_file_id - 3091999
-
-*Success* - 
-
-```json
-{
-    "checksum": "ce51d7547801308ce71474e44a1a08dd10b26c854b5c17064c762a2a4c0e6f8c",
-    "created_time": 1413981852,
-    "id": 1084643,
-    "last_modified_time": 1413981852,
-    "name": "sf3.pdf"
-}
-```
-
-**Other Failures** - Status code will be 200 in these cases. 
-
-- If the user is basic and has run out of credits 
-```json
-{
-    "error_code": "credit_limit_reached",
-    "message": "User does not have enough credits to sign"
-}
-```
-- If a signed file with the same name already exists
-```json
-{
-    "error_code": "filename_exists",
-    "message": "There is already a file with the same name. Please use a different name."
-}
-```
-
----
-
-### <a name="share_file"></a>POST /files/share/
-
-Share the file to the recipient via email with a message.
-
-**Requires** 
-
-Authorization Header. 
-
-Form fields 
-- recipients (str list): List of email ids.
-
-**Optional**
-- message (str): Email body.
-- signed (id list) - List of signed file ids to be shared
-- original (id list) - List of original file ids to be shared
-
-Note that either of one of `signed` or `original` parameter has to be set, else there is no effect of using the API.
-
-`POST files/share/`
-
-with signed list as 234 (a valid signed file id)
-
-*Success* -
-
-200 will be the status code.
-
-```json
-{
-    "errors": {
-        "original": [],
-        "signed": []
-    }
-}
-```
-
-**Failures**  
-
-200 on File-not-found errors.
-
-1. When the file is not present in the server storage or the user does not have access to that file, the file id will be added to error file id list.
-Note that this API fails silently. If there are 3 files in the list and one is faulty, the other 2 will be sent and the 3rd one will be sent as part of the error response.
-
-```json
-{
-    "errors": {
-        "original": [23423, 234234, 223],
-        "signed": [2343]
-    }
-}
-```
-
-400 on Invalid or empty recipient emails.
-
-1. When the email recipients sent for sharing the files are not valid. The invalid recipients are added to the list. Note that no emails will be sent to any recipient when an invalid email is found.
-
-```json
-{
-    "errors": {
-        "invalid_emails" : ["example@@@com", "invalidemail.com"]
-    }
-}
-```
-
-2. When the recipients field is empty.
-
-```json
-{
-    "errors": {
-        "error_message" : "No recipients found"
-    }
-}
-```
-
-### <a name="reimport_file"></a>POST /files/signed/<:id>/reimport/
-
-Reimport a signed file as a original file.  
-
-**Requires**
-- Authorization Header
-
-Form fields
-- name (str): Display name of the file (make sure you include extension of the file.)
-
-`POST /files/signed/12324/reimport/`
-
-
-- name - PSC.pdf
-
-```json
-{
-    "created_time": 1413798221,
-    "id": 3092010,
-    "last_modified_time": 1413798221,
-    "name": "TDonate.pdf"
-}
-
-```
-
-**Failures** - Status code will be 200 in these cases. 
-
-- If a signed file with the same name already exists
-```json
-{
-    "error_code": "filename_exists",
-    "message": "There is already a file with the same name. Please use a different name."
-}
-```
-
-
----
-### <a name="pending_finalize"></a> POST /files/pending/<:id>/finalize
-
-Finalize a pending file by one of the recipients. This API is to be used by the mobile clients which handle flattening on their own. 
-
-**Requires** - 
-
-Authorization header.
-
-- file: The flattened file
-- platform (str): ios, android, webapp...
-- last_modified_time(long int): timestamp of when the copy of the file was grabbed. (Optional for sequential RS)
-
-`POST /files/pending/<:id>/finalize`
-
-*Success* - 201 and empty body.
-
-**Failures** - Status code will be 200 in these cases. 
-
-- If older/stale file (try downloading the file again and put annotations and post back) server will respon with the following body:
-```json
-{
-    "msg": "file in inconsistent state, try downloading again",
-    "error_code”:”stale_file"
 }
 ```
 
