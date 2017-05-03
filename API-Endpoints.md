@@ -53,11 +53,15 @@ These APIs help you to manage your signature requests
 
 - 200 : On successful request
 - 201 : On successful update
-- 401 : On invalid credentials, no response body.
+- 204 : On successful update or create, no response body 
+- 401 : On invalid credentials
+- 404 : For invalid APIs 
+- 405 : Method not allowed 
 - 500 : In case of any unhandled exception in the server
 ```json
 { "message": "Internal Server Error" }
 ```
+- 503 : Service is down 
 ---
 
 ### <a name="get_originals"></a>GET /files/original
