@@ -79,3 +79,4 @@ Server responds with authorization token (`access_token`), scope for which token
 ```
 
 You are now ready to make API calls on behalf of the logged in user. 
+**Next: ** What are the APIs available for you - (https://github.com/signeasy/Himalaya-Doc-Writer/wiki/API-Endpoints)
