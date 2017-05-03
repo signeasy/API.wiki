@@ -21,7 +21,7 @@ further requests in generating authorization token.
 
 Substitute these values for your client, in working out the rest of
 the document.
-
+---
 ### User authorization
 
 #### Request user authorization
@@ -52,7 +52,7 @@ ${REDIRECT_URI}?error=access_denied
 ### Access Token
 
 #### Request authorization token
-Authorization grant code should be used by the client application to acquire an authorization token. Authorization token is the final token that can be used to access restricted resources.
+Authorization grant code should be used by the client application to acquire an authorization token. Authorization token is the final token that can be used to make further API calls listed at (https://github.com/signeasy/Himalaya-Doc-Writer/wiki/API-Endpoints).
 
 A `POST` request at `https://api-ext.signeasy.io/oauth2/token` with the following query parameters should be used to acquire an authorization token:
 * `client_id` - `CLIENT_ID`
@@ -76,3 +76,5 @@ Server responds with authorization token (`access_token`), scope for which token
   "refresh_token": "QalMjtiIldIjnXHQYWz0xuk1VazUSX"
 }
 ```
+
+You are now ready to make API calls on behalf of the logged in user. 
