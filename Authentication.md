@@ -21,6 +21,7 @@ further requests in generating authorization token.
 
 Substitute these values for your client, in working out the rest of
 the document.
+
 ---
 ### User authorization
 
