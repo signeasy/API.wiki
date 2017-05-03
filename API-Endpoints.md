@@ -48,6 +48,11 @@ These APIs help you to manage your signature requests
 - [POST /files/pending/<:id>/cancel](#pending_cancel)
 - [POST /files/pending/<:id>/remind](#pending_remind)
 
+**Signing Actions**
+These APIs help you to manage your signature requests
+
+- [POST /signing/url/](#signing_url)
+
 ---
 ### API return codes
 
@@ -806,5 +811,33 @@ Status code - 204, no response body.
 {
     "message": "No recipient available to remind",
     "error_code": "recipient_unavailable"
+}
+```
+
+---
+
+### <a name="signing_url"></a>POST /signing/url/
+
+API to be used to get a link to sign an original document.
+
+**Requires** 
+- Authorization Header
+
+Form fields or Query string (Optional)
+- file_id (str) - id of the original document
+
+`POST /signing/url/`
+
+*Success* - 
+
+Status code - 200, no response body.
+
+*Failures* - Status code will be 200. 
+
+
+```json
+{
+ "url": "https://app-beta.getsigneasy.com/#/embedded-signing?
+ hash=27ba125d6c6f458b9116d8f8df08f33ce3619ffc72cd41e59edf1029dfdsdfb&file_id=2", "file_id": "2"
 }
 ```
