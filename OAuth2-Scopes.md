@@ -16,7 +16,6 @@ Scopes defined by this implementation of OAuth2 provider are:
 * [`original:delete`](#originaldelete)
 
 * [`signed:read`](#signedread)
-* [`signed:create`](#signedcreate)
 * [`signed:update`](#signedupdate)
 * [`signed:delete`](#signeddelete)
 
@@ -40,7 +39,6 @@ POST /files/pending
 POST /files/pending/<:id>/decline
 POST /files/pending/<:id>/cancel
 POST /files/pending/<:id>/remind
-POST /files/pending/<:id>/finalize
 ```
 
 ### `original:read`
@@ -72,11 +70,6 @@ DELETE /files/original/<id>
 ```
 GET /files/signed
 GET /files/signed/<id>
-```
-
-### `signed:create`
-```
-POST /files/signed
 ```
 
 ### `signed:update`
