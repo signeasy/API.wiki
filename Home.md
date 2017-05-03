@@ -5,8 +5,10 @@ SignEasy APIs offers a seamless way to manage your account and request signature
 The API enables you to - 
  * Request signatures on your documents
  * Import new documents into your account
- * Fetch your original, signed and pending documents 
+ * Fetch your original, signed and pending signature requests 
  * Download your original and signed documents
+ * Take actions on your pending signature requests 
+ * Check status of your pending signature requests 
 
 ## Authentication
 1. oAuth2: For multi-user integrations
