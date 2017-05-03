@@ -8,7 +8,7 @@ The API enables you to -
  * Fetch your original, signed and pending documents 
  * Download your original and signed documents
 
-## Authentication: 
+## Authentication
 1. oAuth2: For multi-user integrations
 2. Basic Auth: For single user integrations 
 
