@@ -1,9 +1,10 @@
-## OAuth2 based Authentication
+## oAuth2 based Authentication
 
-### Client Applications
+SignEasy uses the standard oAuth2 authentication for building multi-user integrations. 
 
-A registered client application is required to access the API endpoints
-protected by OAuth2.
+### Registering your application 
+
+A registered client application is required to access the API endpoints protected by oAuth2. Please reach out to us at http://lp.getsigneasy.com/api-request/ for Client ID & Client Secret. 
 
 #### Client ID & Client Secret
 
@@ -34,9 +35,7 @@ A prompt is presented to authorize the client application:
 ![alt Authorization page](https://s3.amazonaws.com/wiki.developer.getsigneasy.com/authorization.png)
 
 #### Authorization redirection
-If user approves authorization request, then the user is redirected to
-`REDIRECT_URI` with an authorization grant code as query parameter. Redirection
-URI along with query parameter will look like:
+If user approves authorization request, then the user is redirected to `REDIRECT_URI` with an authorization grant code as query parameter. Redirection URI along with query parameter will look like:
 ```
 ${REDIRECT_URI}?code=2K7iNbHeDRuwFLbpMImuoFETLmLnvH
 ```
@@ -49,16 +48,13 @@ URI along with query parameter will look like:
 ```
 ${REDIRECT_URI}?error=access_denied
 ```
-
+---
 ### Access Token
 
 #### Request authorization token
-Authorization grant code should be used by the client application to acquire
-an authorization token. Authorization token is the final token that can be used
-to access restricted resources.
+Authorization grant code should be used by the client application to acquire an authorization token. Authorization token is the final token that can be used to access restricted resources.
 
-A `POST` request at `https://api-ext.signeasy.io/oauth2/token` with the following
-query parameters should be used to acquire an authorization token:
+A `POST` request at `https://api-ext.signeasy.io/oauth2/token` with the following query parameters should be used to acquire an authorization token:
 * `client_id` - `CLIENT_ID`
 * `client_secret` - `CLIENT_SECRET`
 * `redirect_uri` - `REDIRECT_URI`
@@ -69,10 +65,8 @@ Request URI will look like:
 ```
 https://api-ext.getsigneasy.com/oauth2/token?client_id=CLIENT_ID&client_secret=CLIENT_SECRET&redirect_uri=REDIRECT_URI&grant_type=authorization_code&code=GRANT_CODE
 ```
-Server responds with authorization token (`access_token`), scope for which token
-is applicable (`scope`), token type (`token_type`), duration after which token
-expires (`expires_in`) & refresh token (`refresh_token`). Sample output
-looks like:
+Server responds with authorization token (`access_token`), scope for which token is applicable (`scope`), token type (`token_type`), duration after which token expires (`expires_in`) & refresh token (`refresh_token`). Sample output looks like:
+
 ```json
 {
   "access_token": "JqHyGD1SGIOSmjuVUIedOCnzLxjjXY",
