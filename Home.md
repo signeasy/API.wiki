@@ -15,7 +15,7 @@ The API enables you to -
 2. Basic Auth: For single user integrations 
 
 ## Getting Started
-The API platform is currently under private beta. If you are interested in using the APIs for your application on production, please reach out to us [here](http://lp.getsigneasy.com/api-request/). and you will receive escalated technical assistance for your integrations. 
+The API platform is currently under private beta. If you are interested in using the APIs for your application on production, please reach out to us [here](http://lp.getsigneasy.com/api-request/) and you will receive priority technical assistance for your integrations. 
 
 This document contains details on how to get started with integrating the APIs before you take it to production. 
 
