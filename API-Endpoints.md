@@ -67,6 +67,115 @@ These APIs help you to manage your signature requests
 { "message": "Internal Server Error" }
 ```
 - 503 : Service is down 
+
+---
+### <a name="get_files"></a>GET /files
+
+Retrieves all the files of a user.
+
+**Requires** -
+
+Authorization header.
+
+`GET /files`
+
+*Success* - 
+
+```json
+{
+    "count": 5,
+    "draft": {
+        "count": 2,
+        "files": [
+            {
+                "created_time": 1408950164,
+                "file_size": 148838,
+                "id": 1171,
+                "last_modified_time": 1408950164,
+                "name": "H000180CM010780_.pdf"
+            },
+            {
+                "created_time": 1408951783,
+                "file_size": 502169,
+                "id": 1177,
+                "last_modified_time": 1408951783,
+                "name": "Try it now - demo.pdf"
+            }
+        ]
+    },
+    "original": {
+        "count": 2,
+        "files": [
+            {
+                "created_time": 1408948557,
+                "id": 3114300,
+                "last_modified_time": 1408948477,
+                "name": "H000180CM010780_.pdf"
+            },
+            {
+                "created_time": 1408947448,
+                "id": 3114298,
+                "last_modified_time": 1408947448,
+                "name": "Try it now - demo.pdf"
+            }
+        ]
+    },
+    "signed": {
+        "count": 1,
+        "files": [
+            {
+                "created_time": 1409296771,
+                "checksum": "bc3dc717816e9ef027600c57b8373d5fc50fe72d2b746d9",
+                "id": 1085102,
+                "last_modified_time": 1409296771,
+                "name": "H000180CM010780_.pdf",
+                "public_identifier": "9Bu9ULkQboiY2uB9Ff7Iig=="
+            }
+        ]
+    }
+    "pending": {
+        "count": 1,
+        "files": [
+            {
+                "created_time": 1439375702,
+                "id": 46,
+                "is_ordered": 1,
+                "last_modified_time": 1439375711,
+                "name": "a new file.pdf",
+                "next": null,
+                "owner_email": "pg@getsigneasy.com",
+                "owner_first_name": "",
+                "owner_last_name": "",
+                "owner_company": "",
+                "recipients": [
+                    {
+                        "created_time": 1439375703,
+                        "email": "pg+testing@getsigneasy.com",
+                        "first_name": "P",
+                        "last_name": "G",
+                        "last_modified_time": 1439375703,
+                        "order_id": 1,
+                        "recipient_id": 65,
+                        "status": "not_viewed"
+                    },
+                    {
+                        "created_time": 1439375703,
+                        "email": "pg+test@getsigneasy.com",
+                        "first_name": null,
+                        "last_name": null,
+                        "last_modified_time": 1439375703,
+                        "order_id": 2,
+                        "recipient_id": 64,
+                        "status": "not_viewed"
+                    }
+                ],
+                "status": "canceled"
+            }
+        ]
+    }
+}
+```
+
 ---
 
 ### <a name="get_originals"></a>GET /files/original
