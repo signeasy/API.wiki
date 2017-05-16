@@ -1,5 +1,9 @@
 #####  Base URL 
 `https://api-ext.getsigneasy.com/v1`
+** Get User Information** 
+These methods will return the user information - name, email, plan type and other details
+
+- [GET /user](#get_user)
 
 **Fetching files**
 These methods will return a list of all the documents in the account.
@@ -67,6 +71,47 @@ These APIs help you to manage your signature requests
 { "message": "Internal Server Error" }
 ```
 - 503 : Service is down 
+
+---
+### <a name="get_user"></a> GET /user
+
+Retrieve information about a user.
+
+**Requires** - 
+
+Authorization header.
+
+`GET /user` 
+
+*Success* - 
+
+```json
+{
+    "account_type": 0,
+    "activation_time": 1395392655,
+    "is_auto_renew": 0,
+    "company": "signeasy",
+    "company_size": null,
+    "created_time": 1391545509,
+    "document_credits": 0,
+    "email": "pg@getsigneasy.com",
+    "first_name": "asdfasdf",
+    "id": 699829,
+    "is_paid": 0,
+    "last_name": null,
+    "last_modified_time": 1395367450,
+    "referrer_code": "gSwRXxut",
+    "referrer_promo_left": 5,
+    "subscription_expiry_time": null,
+    "imported_file_count": 72,
+    "signed_file_count": 16,
+    "card_last4": null,
+    "card_brand": null,
+    "status": 1,
+    "email_verified": 1
+}
+```
+
 
 ---
 ### <a name="get_files"></a>GET /files
