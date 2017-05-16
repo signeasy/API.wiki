@@ -1,7 +1,7 @@
 #####  Base URL 
 `https://api-ext.getsigneasy.com/v1`
 
-** Get User Information** 
+**Get User Information** 
 
 These methods will return the user information - name, email, plan type and other details
 
