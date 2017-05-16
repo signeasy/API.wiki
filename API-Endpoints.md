@@ -773,7 +773,7 @@ Form fields
 **Optional**
 
 - size (int): Size of the file being uploaded
-- rename_if_exists (bool): Append timestamp to filename if filename already exists. Defaults to false and returns `filename_exists` error in such a case. 
+- rename_if_exists (bool): Use this flag, if you want to rename the imported document in case there is already one with the same name. Defaults to false and returns `filename_exists` error in a case where the document name already exists. 
 
 The file can be gzip compressed and uploaded to speed up the upload. Make sure you set the Content-Encoding header as 'gzip' for the server to recognize the compression. If you do not pass any Content-Encoding header, the server assumes a uncompressed file upload. 
 
