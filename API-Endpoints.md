@@ -979,7 +979,7 @@ API to be used to get a link to sign an original document.
 **Requires** 
 - Authorization Header
 
-Form fields or Query string (Optional)
+Form fields or Query string
 - file_id (str) - id of the original document
 
 `POST /signing/url/`
@@ -988,12 +988,11 @@ Form fields or Query string (Optional)
 
 Status code - 200, no response body.
 
-*Failures* - Status code will be 200. 
-
-
 ```json
 {
  "url": "https://app-beta.getsigneasy.com/#/embedded-signing?
  hash=27ba125d6c6f458b9116d8f8df08f33ce3619ffc72cd41e59edf1029dfdsdfb&file_id=2", "file_id": "2"
 }
 ```
+
+*Failures* - Status code will be 200. 
