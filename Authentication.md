@@ -76,8 +76,37 @@ Server responds with authorization token (`access_token`), scope for which token
   "expires_in": 3600,
   "refresh_token": "QalMjtiIldIjnXHQYWz0xuk1VazUSX"
 }
+
 ```
 
+#### Using refresh token
+Every request made using token has a possibility of returning `401 Unauthorized`
+response. It is possible that the authorization token has expired. At this
+point application should request for a new authorization token using refresh
+token received along with the authorization token.
+
+To get a new authorization token make a `POST` request at
+`https://api.signeasy.io/oauth2/token` with the following query parameters:
+* `client_id` - `CLIENT_ID`
+* `client_secret` - `CLIENT_SECRET`
+* `grant_type` - use `refresh_token` as the value
+* `refresh_token` - `REFRESH_TOKEN`
+
+For example:
+```bash
+$ curl -X POST 'https://api.signeasy.io/oauth2/token?client_id=CLIENT_ID&client_secret=CLIENT_SECRET&grant_type=refresh_token&refresh_token=REFRESH_TOKEN'
+```
+
+Response will look similar to the response for `authorization_code`:
+```json
+{
+  "access_token": "JqHyGD1SGIOSmjuVUIedOCnzLxjjXY",
+  "scope": "pending:read",
+  "token_type": "Bearer",
+  "expires_in": 3600,
+  "refresh_token": "QalMjtiIldIjnXHQYWz0xuk1VazUSX"
+}
+```
 You are now ready to make API calls on behalf of the logged in user. 
 
 **Next**: What are the APIs available for you - (https://github.com/signeasy/Himalaya-Doc-Writer/wiki/API-Endpoints)
