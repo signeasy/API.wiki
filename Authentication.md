@@ -86,7 +86,7 @@ point application should request for a new authorization token using refresh
 token received along with the authorization token.
 
 To get a new authorization token make a `POST` request at
-`https://api.signeasy.io/oauth2/token` with the following query parameters:
+`https://api-ext.signeasy.com/oauth2/token` with the following query parameters:
 * `client_id` - `CLIENT_ID`
 * `client_secret` - `CLIENT_SECRET`
 * `grant_type` - use `refresh_token` as the value
@@ -94,7 +94,7 @@ To get a new authorization token make a `POST` request at
 
 For example:
 ```bash
-$ curl -X POST 'https://api.signeasy.io/oauth2/token?client_id=CLIENT_ID&client_secret=CLIENT_SECRET&grant_type=refresh_token&refresh_token=REFRESH_TOKEN'
+$ curl -X POST 'https://api-ext.signeasy.com/oauth2/token?client_id=CLIENT_ID&client_secret=CLIENT_SECRET&grant_type=refresh_token&refresh_token=REFRESH_TOKEN'
 ```
 
 Response will look similar to the response for `authorization_code`:
