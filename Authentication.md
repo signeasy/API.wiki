@@ -107,6 +107,35 @@ Response will look similar to the response for `authorization_code`:
   "refresh_token": "QalMjtiIldIjnXHQYWz0xuk1VazUSX"
 }
 ```
+---
+
+### Revoking access tokens 
+DELETE /oauth2/tokens/revoke/
+
+Use this API to revoke an access token of a user. 
+
+To revoke an access token, use a `DELETE` API call using the same access token and the access token will invalidated for further use. 
+
+
+`DELETE /oauth2/tokens/revoke/`
+
+On successful deletion, the response would be the following with a status code of 200. 
+
+```json
+{
+  "message": "Access Revoked"
+}
+```
+
+On failure, you would receive the following response with status code of 401.
+
+```json
+{
+  "message": "The server could not verify that you are authorized to access the URL requested. You either supplied the wrong authorization token, or you used an authorization token which doesn't have required scopes."
+}
+```
+---
+
 You are now ready to make API calls on behalf of the logged in user. 
 
 **Next**: What are the APIs available for you - (https://github.com/signeasy/Himalaya-Doc-Writer/wiki/API-Endpoints)
