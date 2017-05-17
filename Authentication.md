@@ -115,7 +115,7 @@ Use this API to revoke an access token of a user.
 To revoke an access token, use a `DELETE` API call using the same access token and the access token will invalidated for further use. 
 
 
-`DELETE /oauth2/tokens/revoke/`
+`curl -X DELETE -H "Authorization: Bearer <Access Token>" https://api-ext.getsigneasy.com/oauth2/tokens/revoke/`
 
 On successful deletion, the response would be the following with a status code of 200. 
 
