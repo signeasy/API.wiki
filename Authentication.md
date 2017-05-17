@@ -108,7 +108,7 @@ Response will look similar to the response for `authorization_code`:
 }
 ```
 
-### Revoking access tokens 
+#### Revoking access tokens 
 
 Use this API to revoke an access token of a user. 
 
