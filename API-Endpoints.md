@@ -59,11 +59,6 @@ These APIs help you to manage your signature requests
 
 - [POST /signing/url/](#signing_url)
 
-**Revoke Actions**
-This API will revoke access
-
-- [DELETE /oauth2/tokens/revoke/](#revoke_access)
-
 ---
 ### API return codes
 
@@ -1002,33 +997,5 @@ Status code - 200.
 
 *Failures* - Status code will be 200. 
 
----
 
-### <a name="revoke_access"></a>DELETE /oauth2/tokens/revoke/
-
-API to be used to revoke access.
-
-**Requires** 
-- Authorization Header
-
-
-`DELETE /oauth2/tokens/revoke/`
-
-*Success* - 
-
-Status code - 200.
-
-```json
-{
-  "message": "Access Revoked"
-}
-```
-
-*Failures* - Status code will be 401.
-
-```json
-{
-  "message": "The server could not verify that you are authorized to access the URL requested. You either supplied the wrong authorization token, or you used an authorization token which doesn't have required scopes."
-}
-```
 
