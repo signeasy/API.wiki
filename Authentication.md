@@ -107,10 +107,8 @@ Response will look similar to the response for `authorization_code`:
   "refresh_token": "QalMjtiIldIjnXHQYWz0xuk1VazUSX"
 }
 ```
----
 
 ### Revoking access tokens 
-DELETE /oauth2/tokens/revoke/
 
 Use this API to revoke an access token of a user. 
 
