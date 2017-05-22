@@ -30,6 +30,7 @@ the description of the scope being requested by the client application.
 ```
 GET /user
 GET /user/
+```
 
 ### `rs:read`
 ```
