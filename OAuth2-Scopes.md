@@ -15,12 +15,10 @@ Scopes defined by this implementation of OAuth2 provider are:
 * [`original:read`](#originalread)
 * [`original:create`](#originalcreate)
 * [`original:update`](#originalupdate)
-* [`original:delete`](#originaldelete)
 
 * [`signed:create`](#signedcreate)
 * [`signed:read`](#signedread)
 * [`signed:update`](#signedupdate)
-* [`signed:delete`](#signeddelete)
 
 A registered client application can request for any of the scopes mentioned.
 Grant request page presented to the user will list each of the scope with
@@ -69,10 +67,6 @@ DELETE /files/original/<id>
 POST /files/original/<id>/delete
 ```
 
-### `original:delete`
-```
-DELETE /files/original/<id>
-```
 ### `signed:create`
 ```
 GET /files/signed/
@@ -91,9 +85,4 @@ GET /files/signed/<id>
 PUT /files/signed/<id>
 DELETE /files/signed/<id>
 POST /files/signed/<id>/delete
-```
-
-### `signed:delete`
-```
-DELETE /files/signed/<id>
 ```
