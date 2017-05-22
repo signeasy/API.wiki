@@ -6,6 +6,8 @@ an authorization token created using a scope can only be used to access the
 said URIs (endpoints).
 
 Scopes defined by this implementation of OAuth2 provider are:
+* [`user:read`](#userread)
+
 * [`rs:read`](#pendingread)
 * [`rs:create`](#pendingcreate)
 * [`rs:update`](#pendingupdate)
@@ -23,6 +25,11 @@ Scopes defined by this implementation of OAuth2 provider are:
 A registered client application can request for any of the scopes mentioned.
 Grant request page presented to the user will list each of the scope with
 the description of the scope being requested by the client application.
+
+### `user:read`
+```
+GET /user
+GET /user/
 
 ### `rs:read`
 ```
