@@ -79,6 +79,18 @@ Server responds with authorization token (`access_token`), scope for which token
 
 ```
 
+#### Using access token 
+Every API call should be authenticated using the access token unless explicitly mentioned. The access token is a bearer token which can be used in the `Authorization` header for every API call. 
+
+The value of the header would be `Bearer JqHyGD1SGIOSmjuVUIedOCnzLxjjXY`. Use this header in conjunction with the other required API parameters. 
+
+For example: 
+```bash
+curl -X GET -H "Authorization: Bearer <Access Token>" https://api-ext.getsigneasy.com/v1/user
+```
+will return the user details. 
+
+
 #### Using refresh token
 Every request made using token has a possibility of returning `401 Unauthorized`
 response. It is possible that the authorization token has expired. At this
