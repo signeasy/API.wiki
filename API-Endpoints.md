@@ -118,7 +118,6 @@ Authorization header.
 }
 ```
 
-<!---
 ---
 ### <a name="get_files"></a>GET /files
 
@@ -183,7 +182,7 @@ Authorization header.
                 "public_identifier": "9Bu9ULkQboiY2uB9Ff7Iig=="
             }
         ]
-    }
+    },
     "pending": {
         "count": 1,
         "files": [
@@ -226,7 +225,7 @@ Authorization header.
     }
 }
 ```
--->
+
 ---
 
 ### <a name="get_originals"></a>GET /files/original
@@ -385,7 +384,7 @@ Retrieve information about a original file of a user with id `signed_file_id`
 	},
 	"public_identifier": "E740MX4j3vFOobTo7iWLZQ=="
 }
-
+```
 ---
 ### <a name="get_pendings"></a>GET /files/pending
 
