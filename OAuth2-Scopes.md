@@ -20,6 +20,8 @@ Scopes defined by this implementation of OAuth2 provider are:
 * [`signed:read`](#signedread)
 * [`signed:update`](#signedupdate)
 
+* [`files:read`](#filesread)
+
 A registered client application can request for any of the scopes mentioned.
 Grant request page presented to the user will list each of the scope with
 the description of the scope being requested by the client application.
@@ -85,4 +87,9 @@ GET /files/signed/<id>
 PUT /files/signed/<id>
 DELETE /files/signed/<id>
 POST /files/signed/<id>/delete
+```
+
+### `files:read`
+```
+GET /files/
 ```
