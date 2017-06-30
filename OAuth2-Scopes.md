@@ -80,6 +80,7 @@ GET /signing/url/
 ```
 GET /files/signed
 GET /files/signed/<id>
+GET /files/signed/<id>/download
 ```
 
 ### `signed:update`
