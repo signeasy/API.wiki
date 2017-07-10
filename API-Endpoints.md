@@ -132,7 +132,7 @@ Post verification of the email address, you can make API calls on behalf of the 
 
 **Requires** - 
 
-Authorization header of the client owner
+Authorization of the API app owner
 
 form fields - 
 
