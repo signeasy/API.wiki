@@ -125,7 +125,7 @@ Authorization header.
 ```
 
 ---
-### <a name="create_user"></a> POST /user
+### <a name="post_user"></a> POST /user
 
 Create a new account in SignEasy. This API also triggers a welcome email and a verification email from SignEasy. 
 Post verification of the email address, you can make API calls on behalf of the user. Use the `email_verified` key in the `GET /user` API response to check if your users have verified their accounts. 
