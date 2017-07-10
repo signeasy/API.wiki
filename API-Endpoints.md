@@ -7,6 +7,12 @@ These methods will return the user information - name, email, plan type and othe
 
 - [GET /user](#get_user)
 
+**Create new User**
+
+This method is used to create a new account in SignEasy. 
+
+- [POST /user](#post_user)
+
 **Fetching files**
 These methods will return a list of all the documents in the account.
 <!---
@@ -115,6 +121,54 @@ Authorization header.
     "card_brand": null,
     "status": 1,
     "email_verified": 1
+}
+```
+
+---
+### <a name="create_user"></a> POST /user
+
+Create a new account in SignEasy. This API also triggers a welcome email and a verification email from SignEasy. 
+Post verification of the email address, you can make API calls on behalf of the user. Use the `email_verified` key in the `GET /user` API response to check if your users have verified their accounts. 
+
+**Requires** - 
+
+Authorization header of the client owner
+
+form fields - 
+
+- email (str) - Email address of the user, for whom the account is being created. 
+- password_hash (str) - Use the value of sha256(base64(`actual_password`))
+- platform (str) - Use the value `partner`
+- login_source (str) - Use the value `email`
+- version (str) - Use a version of your app that the user is being created on
+
+**Optional** - 
+
+form fields - 
+
+- first_name (str) - First name of the user 
+- last_name (str) - Last name of the user 
+- company (str) - Company name of the user 
+
+
+`POST /user`
+
+*Success* - 
+
+```json
+{
+    "id": 123456,
+    "access_token": "eyJhbGciOiJIUzI1NiIsImV4caWF0IjoxNDEwMjY4NTQ5fQ"
+}
+```
+
+**Failures** - Status code will be 200 in these cases. 
+
+- There is already an account with the provided email
+```json
+{
+    "error_code": "account_exists",
+    "message": "Account already exists"
 }
 ```
 
