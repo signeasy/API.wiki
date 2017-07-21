@@ -609,10 +609,6 @@ Transfer-Encoding →chunked
 
 Make sure you handle the compressed file body (gzip). You can request a decompressed file by setting `Accept-Encoding` header to `deflate`. 
 
-```
-X-last-modified-time: 1474871421
-```
-
 **Failures** 
 
 1. When the file is not present. Status code will be 200
