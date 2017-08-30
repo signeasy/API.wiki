@@ -63,7 +63,7 @@ These APIs help you to manage your signature requests
 - [POST /files/pending/<:id>/decline](#pending_decline)
 - [POST /files/pending/<:id>/cancel](#pending_cancel)
 - [POST /files/pending/<:id>/remind](#pending_remind)
-- [POST /v4/files/pending/template/](#rs_from_template)
+- [POST /files/pending/template/](#rs_from_template)
 
 **Signing Actions**
 These APIs help you to manage your signature requests
@@ -1033,10 +1033,9 @@ Status code - 204, no response body.
 ```
 
 ---
-###  <a name="rs_from_template"></a> POST /v4/files/pending/template/
+###  <a name="rs_from_template"></a> POST /files/pending/template/
 
 Creates a request signature from a template.
-*Note : The versioning is v4 for this particular API*
 
 **Requires**
 - Authorization Header
@@ -1117,7 +1116,6 @@ Status code - 200.
 ###  <a name="list_templates"></a> GET /library/template/
 
 This API lists all the templates for the user.
-*Note: This method only lists updated templates only.*
 
 **Requires**
 - Authorization Header
