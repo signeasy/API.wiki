@@ -63,11 +63,20 @@ These APIs help you to manage your signature requests
 - [POST /files/pending/<:id>/decline](#pending_decline)
 - [POST /files/pending/<:id>/cancel](#pending_cancel)
 - [POST /files/pending/<:id>/remind](#pending_remind)
+- [POST /v4/files/pending/template/](#rs_from_template)
 
 **Signing Actions**
 These APIs help you to manage your signature requests
 
 - [POST /signing/url/](#signing_url)
+
+
+**Templates**
+
+These APIs help you list Templates
+
+- [GET /library/template/](#list_templates)
+- [GET /library/template/<:id>/](#get_template_details)
 
 ---
 ### API return codes
@@ -1024,6 +1033,60 @@ Status code - 204, no response body.
 ```
 
 ---
+###  <a name="rs_from_template"></a> POST /v4/files/pending/template/
+
+Creates a request signature from a template.
+*Note : The versioning is v4 for this particular API*
+
+**Requires**
+- Authorization Header
+- Content-Type : application/json
+
+json body -
+
+```json
+
+{
+	"template_file_id": 46,
+	"is_ordered": false,
+	"recipients": [{
+		"email": "anish.hegde+2@getsigneasy.com",
+		"first_name": "",
+		"last_name": "",
+		"user_id": 7043458,
+		"role_id": 1
+	}, {
+		"email": "anish.hegde+s3@getsigneasy.com",
+		"first_name": "Rajith",
+		"last_name": "",
+		"user_id": 345454,
+		"role_id": 2
+	}, {
+		"email": "anish.hegde@getsigneasy.com",
+		"first_name": "Rajith2",
+		"last_name": "",
+		"user_id": 704134,
+		"role_id": 3
+	}],
+	"cc": [],
+	"message": "",
+	"name": "Anish Template Test",
+	"file_password": ""
+}
+
+```
+
+**Response**
+
+```json
+
+{
+    "pending_file_id": 9700
+}
+
+```
+
+---
 
 ### <a name="signing_url"></a>POST /signing/url/
 
@@ -1050,5 +1113,165 @@ Status code - 200.
 
 *Failures* - Status code will be 200. 
 
+---
+###  <a name="list_templates"></a> GET /library/template/
 
+This API lists all the templates for the user.
+*Note: This method only lists updated templates only.*
+
+**Requires**
+- Authorization Header
+
+**Response**
+
+```json
+
+[
+    {
+        "created_time": 1504088042,
+        "id": 1450,
+        "is_ordered": false,
+        "message": "",
+        "metadata": {
+            "fields": [
+                {
+                    "additional_info": "MM/DD/YY",
+                    "id": 1,
+                    "required": true,
+                    "role_id": 2,
+                    "type": "signature"
+                },
+                {
+                    "additional_info": "MM/DD/YY",
+                    "id": 4,
+                    "required": true,
+                    "role_id": 1,
+                    "type": "date"
+                }
+            ],
+            "roles": [
+                {
+                    "color": "(255, 165, 0, 0.35)",
+                    "fields": [
+                        4
+                    ],
+                    "id": 1,
+                    "name": "Student"
+                },
+                {
+                    "color": "(56, 185, 174, 0.35)",
+                    "fields": [
+                        1
+                    ],
+                    "id": 2,
+                    "name": "Teacher"
+                }
+            ]
+        },
+        "modified_time": 1504088070,
+        "name": "anishhegde"
+    },
+    {
+        "created_time": 1504087737,
+        "id": 1449,
+        "is_ordered": false,
+        "message": "",
+        "metadata": {
+            "fields": [
+                {
+                    "additional_info": "",
+                    "id": 1,
+                    "required": true,
+                    "role_id": 1,
+                    "type": "text"
+                },
+                {
+                    "additional_info": "",
+                    "id": 2,
+                    "required": true,
+                    "role_id": 2,
+                    "type": "text"
+                }
+            ],
+            "roles": [
+                {
+                    "color": "[255, 165, 0, 0.35]",
+                    "fields": [
+                        1
+                    ],
+                    "id": 1,
+                    "name": "client"
+                },
+                {
+                    "color": "[56, 185, 174, 0.35]",
+                    "fields": [
+                        2
+                    ],
+                    "id": 2,
+                    "name": "manager"
+                }
+            ]
+        },
+        "modified_time": 1504087873,
+        "name": "for13"
+    }
+]
+
+```
+---
+###  <a name="get_template_details"></a> GET /library/template/<:id>/
+
+Lists the template corresponding to the template id provided.
+
+**Requires**
+- Authorization Header
+
+```json
+
+{
+    "created_time": 1504087737,
+    "id": 1449,
+    "is_ordered": false,
+    "message": "",
+    "metadata": {
+        "fields": [
+            {
+                "additional_info": "",
+                "id": 1,
+                "required": true,
+                "role_id": 1,
+                "type": "text"
+            },
+            {
+                "additional_info": "",
+                "id": 2,
+                "required": true,
+                "role_id": 2,
+                "type": "text"
+            }
+        ],
+        "roles": [
+            {
+                "color": "[255, 165, 0, 0.35]",
+                "fields": [
+                    1
+                ],
+                "id": 1,
+                "name": "client"
+            },
+            {
+                "color": "[56, 185, 174, 0.35]",
+                "fields": [
+                    2
+                ],
+                "id": 2,
+                "name": "manager"
+            }
+        ]
+    },
+    "modified_time": 1504087873,
+    "name": "for13"
+}
+
+```
 
