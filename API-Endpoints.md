@@ -61,10 +61,11 @@ Delete your documents from your account. Your documents would be permanently del
 - [DELETE /files/signed/](#multi_delete_file) 
 
 **Pending file Actions**
-These APIs help you to manage your signature requests
+These APIs help you to create and manage your signature requests
 
-- [GET /files/pending/status](#get_pending_status)
 - [POST /files/pending](#post_pending)
+- [POST /v4/files/pending/template/](#rs_from_template)
+- [GET /files/pending/status](#get_pending_status)
 - [POST /files/pending/<:id>/decline](#pending_decline)
 - [POST /files/pending/<:id>/cancel](#pending_cancel)
 - [POST /files/pending/<:id>/remind](#pending_remind)
@@ -1126,6 +1127,62 @@ JSON - (Only JSON is supported in this API). Do not forget to set the Content-Ty
     "error_code": "not_allowed"
 }
 ```
+---
+
+###  <a name="rs_from_template"></a> POST /v4/files/pending/template/
+
+Creates a request signature from a template.
+*Note : The versioning is v4 for this particular API*
+
+**Requires**
+- Authorization Header
+- Content-Type : application/json
+
+json body -
+
+```json
+
+{
+	"template_file_id": 46,
+	"is_ordered": false,
+	"recipients": [{
+		"email": "anish.hegde+2@getsigneasy.com",
+		"first_name": "",
+		"last_name": "",
+		"user_id": 7043458,
+		"role_id": 1
+	}, {
+		"email": "anish.hegde+s3@getsigneasy.com",
+		"first_name": "Rajith",
+		"last_name": "",
+		"user_id": 345454,
+		"role_id": 2
+	}, {
+		"email": "anish.hegde@getsigneasy.com",
+		"first_name": "Rajith2",
+		"last_name": "",
+		"user_id": 704134,
+		"role_id": 3
+	}],
+	"cc": [],
+	"message": "",
+	"name": "Anish Template Test",
+	"file_password": ""
+}
+
+```
+
+**Response**
+
+```json
+
+{
+    "pending_file_id": 9700
+}
+
+```
+
+
 
 ---
 ### <a name="pending_decline"></a>POST /files/pending/<:id>/decline
