@@ -595,7 +595,6 @@ Retrieve information about a pending file of a user with id `pending_file_id`
 ###  <a name="list_templates"></a> GET /library/template/
 
 This API lists all the templates for the user.
-*Note: This method only lists updated templates only.*
 
 **Requires**
 - Authorization Header
