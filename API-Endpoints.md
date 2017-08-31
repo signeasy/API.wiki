@@ -28,6 +28,11 @@ and here
 - [GET /files/pending](#get_pendings)
 - [GET /files/pending/<:id>](#get_pending)
 
+**Fetch templates** 
+
+- [GET /library/template/](#list_templates)
+- [GET /library/template/<:id>/](#get_template_details)
+
 **Downloading files**
 Use these methods to download your documents 
 
@@ -586,7 +591,167 @@ Retrieve information about a pending file of a user with id `pending_file_id`
     "status": "incomplete"
 }
 ```
+---
+###  <a name="list_templates"></a> GET /library/template/
 
+This API lists all the templates for the user.
+*Note: This method only lists updated templates only.*
+
+**Requires**
+- Authorization Header
+
+**Response**
+
+```json
+
+[
+    {
+        "created_time": 1504088042,
+        "id": 1450,
+        "is_ordered": false,
+        "message": "",
+        "metadata": {
+            "fields": [
+                {
+                    "additional_info": "MM/DD/YY",
+                    "id": 1,
+                    "required": true,
+                    "role_id": 2,
+                    "type": "signature"
+                },
+                {
+                    "additional_info": "MM/DD/YY",
+                    "id": 4,
+                    "required": true,
+                    "role_id": 1,
+                    "type": "date"
+                }
+            ],
+            "roles": [
+                {
+                    "color": "(255, 165, 0, 0.35)",
+                    "fields": [
+                        4
+                    ],
+                    "id": 1,
+                    "name": "Student"
+                },
+                {
+                    "color": "(56, 185, 174, 0.35)",
+                    "fields": [
+                        1
+                    ],
+                    "id": 2,
+                    "name": "Teacher"
+                }
+            ]
+        },
+        "modified_time": 1504088070,
+        "name": "anishhegde"
+    },
+    {
+        "created_time": 1504087737,
+        "id": 1449,
+        "is_ordered": false,
+        "message": "",
+        "metadata": {
+            "fields": [
+                {
+                    "additional_info": "",
+                    "id": 1,
+                    "required": true,
+                    "role_id": 1,
+                    "type": "text"
+                },
+                {
+                    "additional_info": "",
+                    "id": 2,
+                    "required": true,
+                    "role_id": 2,
+                    "type": "text"
+                }
+            ],
+            "roles": [
+                {
+                    "color": "[255, 165, 0, 0.35]",
+                    "fields": [
+                        1
+                    ],
+                    "id": 1,
+                    "name": "client"
+                },
+                {
+                    "color": "[56, 185, 174, 0.35]",
+                    "fields": [
+                        2
+                    ],
+                    "id": 2,
+                    "name": "manager"
+                }
+            ]
+        },
+        "modified_time": 1504087873,
+        "name": "for13"
+    }
+]
+
+```
+---
+###  <a name="get_template_details"></a> GET /library/template/<:id>/
+
+Lists the template corresponding to the template id provided.
+
+**Requires**
+- Authorization Header
+
+```json
+
+{
+    "created_time": 1504087737,
+    "id": 1449,
+    "is_ordered": false,
+    "message": "",
+    "metadata": {
+        "fields": [
+            {
+                "additional_info": "",
+                "id": 1,
+                "required": true,
+                "role_id": 1,
+                "type": "text"
+            },
+            {
+                "additional_info": "",
+                "id": 2,
+                "required": true,
+                "role_id": 2,
+                "type": "text"
+            }
+        ],
+        "roles": [
+            {
+                "color": "[255, 165, 0, 0.35]",
+                "fields": [
+                    1
+                ],
+                "id": 1,
+                "name": "client"
+            },
+            {
+                "color": "[56, 185, 174, 0.35]",
+                "fields": [
+                    2
+                ],
+                "id": 2,
+                "name": "manager"
+            }
+        ]
+    },
+    "modified_time": 1504087873,
+    "name": "for13"
+}
+
+```
 
 ---
 ### <a name="download_file"></a>GET /files/(original/signed/pending)/<:id>/download/
