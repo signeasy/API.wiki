@@ -29,6 +29,7 @@ and here
 - [GET /files/pending/<:id>](#get_pending)
 
 **Fetch templates** 
+Use these methods to fetch templates in your account. 
 
 - [GET /library/template/](#list_templates)
 - [GET /library/template/<:id>/](#get_template_details)
@@ -595,7 +596,7 @@ Retrieve information about a pending file of a user with id `pending_file_id`
 ---
 ###  <a name="list_templates"></a> GET /library/template/
 
-This API lists all the templates for the user.
+Returns all the templates available in the account. 
 
 **Requires**
 - Authorization Header
@@ -699,7 +700,7 @@ This API lists all the templates for the user.
 ---
 ###  <a name="get_template_details"></a> GET /library/template/<:id>/
 
-Lists the template corresponding to the template id provided.
+Fetch details of a particular template, identified by `id`. 
 
 **Requires**
 - Authorization Header
@@ -1046,7 +1047,8 @@ Create a pending file.
 
 **Requires** - 
 
-Authorization header.
+- Authorization header.
+- Content-Type : application/json
 
 JSON - (Only JSON is supported in this API). Do not forget to set the Content-Type header as `application/json`
 
@@ -1131,14 +1133,15 @@ JSON - (Only JSON is supported in this API). Do not forget to set the Content-Ty
 
 ###  <a name="rs_from_template"></a> POST /v4/files/pending/template/
 
-Creates a request signature from a template.
+Initiate a new signature request from a template. 
 *Note : The versioning is v4 for this particular API*
 
 **Requires**
+Headers - 
 - Authorization Header
 - Content-Type : application/json
 
-json body -
+JSON body - (Only JSON is supported in this API). Do not forget to set the Content-Type header as `application/json`
 
 ```json
 
@@ -1146,27 +1149,27 @@ json body -
 	"template_file_id": 46,
 	"is_ordered": false,
 	"recipients": [{
-		"email": "anish.hegde+2@getsigneasy.com",
-		"first_name": "",
-		"last_name": "",
+		"email": "john@getsigneasy.com",
+		"first_name": "John",
+		"last_name": "Smith",
 		"user_id": 7043458,
 		"role_id": 1
 	}, {
-		"email": "anish.hegde+s3@getsigneasy.com",
-		"first_name": "Rajith",
-		"last_name": "",
+		"email": "jack@getsigneasy.com",
+		"first_name": "Jack",
+		"last_name": "Wells",
 		"user_id": 345454,
 		"role_id": 2
 	}, {
-		"email": "anish.hegde@getsigneasy.com",
-		"first_name": "Rajith2",
-		"last_name": "",
+		"email": "william@getsigneasy.com",
+		"first_name": "William",
+		"last_name": "Horde",
 		"user_id": 704134,
 		"role_id": 3
 	}],
 	"cc": [],
 	"message": "",
-	"name": "Anish Template Test",
+	"name": "NDA.pdf",
 	"file_password": ""
 }
 
