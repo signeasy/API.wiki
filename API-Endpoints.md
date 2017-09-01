@@ -55,7 +55,6 @@ These methods lets you rename your documents
 **Deleting files**
 Delete your documents from your account. Your documents would be permanently deleted and this action is irreversible. 
 
-- [DELETE /files](#consolidated_delete) 
 - [DELETE /files/original/<:id>](#delete_file) 
 - [DELETE /files/signed/<:id>](#delete_file) 
 - [DELETE /files/original/](#multi_delete_file) 
@@ -859,35 +858,6 @@ Status code - 204, no response body.
 }
 ```
 
----
-### <a name="consolidated_delete"></a>DELETE /files/
-Delete multiple files of any type at once. 
-Note that there is no option to delete a pending file. Only Cancel. 
-
-**Requires** 
-- Authorization Header
-
-Form fields or Query string (Optional)
-- signed (comma separated list): list of signed file ids to be deleted, separated by commas
-- original (comma separated list): list of original file ids to be deleted, separated by commas
-
-`DELETE /files/`
-
-with original as 1085509, 1085510, 1085511
-
-signed as 10855, 10855, 10855
-
-
-*Success* - 
-
-Status code - 204, no response body.
-
-**Failure scenarios** 
-
-- If user doesn't have access to a particular file, a 401 is returned
-- If a file with the id is not present, a 401 is returned as the API assumes the user is trying to delete a file that he doesn't have access to. 
-
-In both the cases, the execution stops and even the valid files are not deleted. 
 ---
 
 
