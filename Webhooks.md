@@ -46,8 +46,6 @@ In addition to the fields documented for each event, webhook payloads include th
 
 Triggered when a new user account is created by your app. This event can help you kickstart any user related workflows you may have in your system.
 
-*Webhook Payload* - 
-
 ```json
 {  
    "data":{  
@@ -65,8 +63,6 @@ Triggered when a new user account is created by your app. This event can help yo
 ### <a name="account_activated"></a> Account activated
 
 This event is triggered upon successful email verification of the account created through your app. You can then start making API calls on behalf of this user. 
-
-*Webhook Payload* - 
 
 ```json
 {  
@@ -88,8 +84,6 @@ This event is triggered upon successful email verification of the account create
 This event is triggered every time the user signs a document by themselves (includes self signing and in-person signing). This event can be used to export the signed document to any cloud storage service (Dropbox, Google Drive) or your custom document archival solution. 
 
 Use the `id` and the [signed document download API](https://github.com/signeasy/Himalaya-Doc-Writer/wiki/API-Endpoints#download_file) to fetch the completed document. 
-
-*Webhook Payload* - 
 
 ```json
 {  
@@ -115,8 +109,6 @@ Use the `id` and the [signed document download API](https://github.com/signeasy/
 ### <a name="rs_init"></a> Request Signature initiated
 
 This event is fired when a new signature requested is initiated by your users. The payload will contains the details of the signers, document and the order of signing thereby helping you update any workflows on your end. 
-
-*Webhook Payload* - 
 
 ```json
 {  
@@ -172,8 +164,6 @@ This event is fired when a new signature requested is initiated by your users. T
 
 This event is fired whenever any signer of a signature request receives the link to sign the document. In case of parallel signing (un-ordered signing) you will receive the events for each signer individually. 
 
-*Webhook Payload* - 
-
 ```json
 {  
    "data":{  
@@ -226,8 +216,6 @@ This event is fired whenever any signer of a signature request receives the link
 ### <a name="rs_signer_viewed"></a> RS signer viewed
 
 This event is fired every time a signer views the document they were requested to sign. The payload contains details of who the signer is, time of viewing and the current status of their signature request. 
-
-*Webhook Payload* - 
 
 ```json
 {  
@@ -282,8 +270,6 @@ This event is fired every time a signer views the document they were requested t
 ### <a name="rs_signer_signed"></a> Signer signed the document 
 
 This event is fired when a signers signs the document they received. The payload contains details of who the signer is, time of signing and the current status of the signature request. Note that, this event is only an indicator that the signer has signed the document and not that the signature request is complete. 
-
-*Webhook Payload* - 
 
 ```json
 {  
@@ -341,8 +327,6 @@ This event is fired whenever a signer in a signature request declines to sign th
 
 Use this event to re-trigger a signature request or reaching out to your signers on why they declined to sign the document. 
 
-*Webhook Payload* - 
-
 ```json
 {  
    "data":{  
@@ -398,8 +382,6 @@ This event is fired when the user voids the signature request. This will effecti
 
 This event will be useful in updating the statuses of your documents and dashboards. 
 
-*Webhook Payload* - 
-
 ```json
 {  
    "data":{  
@@ -453,8 +435,6 @@ This event will be useful in updating the statuses of your documents and dashboa
 
 This event is triggered whenever a signer in the signature request was reminded to sign the document. 
 Note that this event is not fired for the automatic reminders the document signers receive from SignEasy everyday (upto 7 days). 
-
-*Webhook Payload* - 
 
 ```json
 {  
@@ -511,8 +491,6 @@ Note that this event is not fired for the automatic reminders the document signe
 This event is fired when all the signers in the signature request have signed the document and the signature request is now complete. 
 
 The payload contains details of signing time and the new `id` of the completed document. Use this `id` to fetch/download the document using the [signed file download API](https://github.com/signeasy/Himalaya-Doc-Writer/wiki/API-Endpoints#download_file). 
-
-*Webhook Payload* - 
 
 ```json
 {  
