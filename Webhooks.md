@@ -1,5 +1,3 @@
-## Webhooks
-
 Webhooks allow you to build or set up applications which subscribe to certain events associated with your SignEasy account. When one of those events is triggered, we'll send a HTTP POST payload to the webhook's configured URL. Webhooks can be used to update your internal or external dashboards, trigger sales workflows, update a document archive, or even trigger a 3rd party workflow. You're only limited by your imagination.
 
 Webhooks can be configured on a per user level, irrespective of whether your app is for a single user or multiple users. Once configured, they will be triggered each time a event occurs in the user's account. 
