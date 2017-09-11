@@ -44,6 +44,8 @@ In addition to the fields documented for each event, webhook payloads include th
 
 ### <a name="account_created"></a> Account created
 
+Triggered when a new user account is created by your app. This event can help you kickstart any user related workflows you may have in your system.
+
 *Webhook Payload* - 
 
 ```json
@@ -62,6 +64,8 @@ In addition to the fields documented for each event, webhook payloads include th
 ---
 ### <a name="account_activated"></a> Account activated
 
+This event is triggered upon successful email verification of the account created through your app. You can then start making API calls on behalf of this user. 
+
 *Webhook Payload* - 
 
 ```json
@@ -70,7 +74,7 @@ In addition to the fields documented for each event, webhook payloads include th
       "user_id":14
    },
    "metadata":{  
-      "event_user":"anish.hegde+oauth10@getsigneasy.com",
+      "event_user":"jackbarb@gmail.com",
       "event_type":"account.activated",
       "client_id":null
    }
@@ -79,7 +83,11 @@ In addition to the fields documented for each event, webhook payloads include th
 ```
 
 ---
-### <a name="self_sign"></a> Self Sign
+### <a name="self_sign"></a> Self Signed Document 
+
+This event is triggered every time the user signs a document by themselves (includes self signing and in-person signing). This event can be used to export the signed document to any cloud storage service (Dropbox, Google Drive) or your custom document archival solution. 
+
+Use the `id` and the [signed document download API](https://github.com/signeasy/Himalaya-Doc-Writer/wiki/API-Endpoints#download_file) to fetch the completed document. 
 
 *Webhook Payload* - 
 
@@ -95,7 +103,7 @@ In addition to the fields documented for each event, webhook payloads include th
       "id":1105575
    },
    "metadata":{  
-      "event_user":"anish.hegde+devoauth@getsigneasy.com",
+      "event_user":"jackbarb@gmail.com",
       "event_type":"document.signed",
       "client_id":null
    }
@@ -123,7 +131,7 @@ In addition to the fields documented for each event, webhook payloads include th
             "recipient_user_id":2,
             "recipient_id":51,
             "created_time":1504608936,
-            "email":"anish.hegde+1@getsigneasy.com"
+            "email":"jane@gmail.com"
          },
          {  
             "status":"not_viewed",
@@ -134,7 +142,7 @@ In addition to the fields documented for each event, webhook payloads include th
             "recipient_user_id":3,
             "recipient_id":52,
             "created_time":1504608936,
-            "email":"anish.hegde+2@getsigneasy.com"
+            "email":"hilton@gmail.com"
          }
       ],
       "is_ordered":0,
@@ -142,14 +150,14 @@ In addition to the fields documented for each event, webhook payloads include th
       "last_modified_time":1504608936,
       "created_time":1504608936,
       "id":26,
-      "first_name":"anish",
+      "first_name":"Jack Barb",
       "user_id":1,
       "name":"Try it now - demo.pdf",
       "next":51,
-      "email":"anish.hegde@getsigneasy.com"
+      "email":"jackbarb@gmail.com"
    },
    "metadata":{  
-      "event_user":"anish.hegde@getsigneasy.com",
+      "event_user":"jackbarb@gmail.com",
       "event_type":"rs.initiated",
       "client_id":"teFUvfMU7UZb95ICJNxQ3HQ1L4XZ4tfVwvIZ9m1s"
    }
