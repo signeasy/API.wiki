@@ -112,7 +112,9 @@ Use the `id` and the [signed document download API](https://github.com/signeasy/
 ```
 
 ---
-### <a name="rs_init"></a> RS initiated
+### <a name="rs_init"></a> Request Signature initiated
+
+This event is fired when a new signature requested is initiated by your users. The payload will contains the details of the signers, document and the order of signing thereby helping you update any workflows on your end. 
 
 *Webhook Payload* - 
 
@@ -166,7 +168,9 @@ Use the `id` and the [signed document download API](https://github.com/signeasy/
 ```
 
 ---
-### <a name="rs_invited"></a> RS signers invited
+### <a name="rs_invited"></a> Signers notified about the signature request 
+
+This event is fired whenever any signer of a signature request receives the link to sign the document. In case of parallel signing (un-ordered signing) you will receive the events for each signer individually. 
 
 *Webhook Payload* - 
 
@@ -221,6 +225,8 @@ Use the `id` and the [signed document download API](https://github.com/signeasy/
 ---
 ### <a name="rs_signer_viewed"></a> RS signer viewed
 
+This event is fired every time a signer views the document they were requested to sign. The payload contains details of who the signer is, time of viewing and the current status of their signature request. 
+
 *Webhook Payload* - 
 
 ```json
@@ -273,7 +279,9 @@ Use the `id` and the [signed document download API](https://github.com/signeasy/
 ```
 
 ---
-### <a name="rs_signer_signed"></a> RS signer signed
+### <a name="rs_signer_signed"></a> Signer signed the document 
+
+This event is fired when a signers signs the document they received. The payload contains details of who the signer is, time of signing and the current status of the signature request. Note that, this event is only an indicator that the signer has signed the document and not that the signature request is complete. 
 
 *Webhook Payload* - 
 
@@ -327,7 +335,11 @@ Use the `id` and the [signed document download API](https://github.com/signeasy/
 ```
 
 ---
-### <a name="rs_signer_declined"></a> RS signer declined
+### <a name="rs_signer_declined"></a> Signer declined to sign the document 
+
+This event is fired whenever a signer in a signature request declines to sign the document. The payload has details of who the signer is and the time of the event. Declining the document effectively voids the signature request for the other signers (if any). 
+
+Use this event to re-trigger a signature request or reaching out to your signers on why they declined to sign the document. 
 
 *Webhook Payload* - 
 
@@ -380,7 +392,11 @@ Use the `id` and the [signed document download API](https://github.com/signeasy/
 ```
 
 ---
-### <a name="rs_signer_canceled"></a> RS sender canceled
+### <a name="rs_signer_canceled"></a> Request Signature voided 
+
+This event is fired when the user voids the signature request. This will effectively invalidate the signing links sent to all the signers. 
+
+This event will be useful in updating the statuses of your documents and dashboards. 
 
 *Webhook Payload* - 
 
@@ -433,7 +449,10 @@ Use the `id` and the [signed document download API](https://github.com/signeasy/
 ```
 
 ---
-### <a name="rs_signer_reminded"></a> RS sender reminded
+### <a name="rs_signer_reminded"></a> Signer was reminded to sign the document 
+
+This event is triggered whenever a signer in the signature request was reminded to sign the document. 
+Note that this event is not fired for the automatic reminders the document signers receive from SignEasy everyday (upto 7 days). 
 
 *Webhook Payload* - 
 
@@ -488,6 +507,10 @@ Use the `id` and the [signed document download API](https://github.com/signeasy/
 
 ---
 ### <a name="rs_signer_completed"></a> RS sender completed
+
+This event is fired when all the signers in the signature request have signed the document and the signature request is now complete. 
+
+The payload contains details of signing time and the new `id` of the completed document. Use this `id` to fetch/download the document using the [signed file download API](https://github.com/signeasy/Himalaya-Doc-Writer/wiki/API-Endpoints#download_file). 
 
 *Webhook Payload* - 
 
