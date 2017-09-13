@@ -69,7 +69,6 @@ These APIs help you to create and manage your signature requests
 - [POST /files/pending/<:id>/decline](#pending_decline)
 - [POST /files/pending/<:id>/cancel](#pending_cancel)
 - [POST /files/pending/<:id>/remind](#pending_remind)
-- [POST /files/pending/template/](#rs_from_template)
 
 **Signing Actions**
 These APIs help you to manage your signature requests
@@ -1104,6 +1103,7 @@ JSON - (Only JSON is supported in this API). Do not forget to set the Content-Ty
 ###  <a name="rs_from_template"></a> POST /v4/files/pending/template/
 
 Initiate a new signature request from a template. 
+
 *Note : The versioning is v4 for this particular API*
 
 **Requires**
@@ -1122,23 +1122,20 @@ JSON body - (Only JSON is supported in this API). Do not forget to set the Conte
 		"email": "john@getsigneasy.com",
 		"first_name": "John",
 		"last_name": "Smith",
-		"user_id": 7043458,
 		"role_id": 1
 	}, {
 		"email": "jack@getsigneasy.com",
 		"first_name": "Jack",
 		"last_name": "Wells",
-		"user_id": 345454,
 		"role_id": 2
 	}, {
 		"email": "william@getsigneasy.com",
 		"first_name": "William",
 		"last_name": "Horde",
-		"user_id": 704134,
 		"role_id": 3
 	}],
 	"cc": [],
-	"message": "",
+	"message": "Please sign the document",
 	"name": "NDA.pdf",
 	"file_password": ""
 }
