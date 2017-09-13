@@ -1246,19 +1246,16 @@ json body -
 		"email": "anish.hegde+2@getsigneasy.com",
 		"first_name": "",
 		"last_name": "",
-		"user_id": 7043458,
 		"role_id": 1
 	}, {
 		"email": "anish.hegde+s3@getsigneasy.com",
 		"first_name": "Rajith",
 		"last_name": "",
-		"user_id": 345454,
 		"role_id": 2
 	}, {
 		"email": "anish.hegde@getsigneasy.com",
 		"first_name": "Rajith2",
 		"last_name": "",
-		"user_id": 704134,
 		"role_id": 3
 	}],
 	"cc": [],
