@@ -6,13 +6,21 @@ Webhooks allow you to build or set up applications which subscribe to certain ev
 
 You can use app level webhooks to be notified of events originating from only your app. This is useful if you want to be notified of document activity that was initiated from your integration/app. If you want to be notified about users that were created through your app, use app level webhooks. 
 
+To start receiving callbacks for your app level webhooks, all you would have to do is add a custom header in the API call. This header acts as a flag to turn on the callback to your webhooks. If you would like to selectively subscribe to events of a few users, you can choose to include the header for only those users. 
+
+**Callback Header**: Include this header to trigger callbacks to your app level webhook. 
+
+``` X-Client-ID : 5igAbZSN2rIdsfMJ0dv8QTSF1ZwSWRtefq5sdfl (your client ID) ```
+
 Setting the app level webhook is currently under beta. Please reach out to pg@getsigneasy.com if you want this configured. 
 
 **2. Global webhooks**
 
 Global webhook URLs receive events from all sources (SignEasy web and mobile apps, integrations on 3rd party sites like Zoho & Outlook and even custom integrations). These webhooks can be used to set up automated workflows, eg. exporting all your signed & completed documents to Dropbox or to trigger SMS notifications to your document signers upon signature request initiation or to be used with tools like Zapier & IFTTT. 
 
-You will be able to set a global webhook URL for any user through our APIs. This API is currently under beta and limited access. Please contact pg@getsigneasy.com with details of your use case, to start using the API. 
+You will be able to set a global webhook URL for any user through our APIs. Once set, you need not have to take anymore action, as and when there is new events for that user your webhooks will receive the callbacks immediately. 
+
+The API to configure the global webhook URL for a user is currently under beta and limited access. Please contact pg@getsigneasy.com with details of your use case, to start using the API or to configure the URL.  
 
 ## Events 
 
@@ -517,9 +525,5 @@ The payload contains details of signing time and the new `id` of the completed d
 
 ***
 
-**Callback Header**
 
-Include this header to trigger callbacks.
-
-``` X-Client-ID : 5igAbZSN2rIdsfMJ0dv8QTSF1ZwSWRtefq5sdfl ```
 
