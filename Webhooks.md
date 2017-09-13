@@ -1,12 +1,20 @@
 Webhooks allow you to build or set up applications which subscribe to certain events associated with your SignEasy account. When one of those events is triggered, we'll send a HTTP POST payload to the webhook's configured URL. Webhooks can be used to update your internal or external dashboards, trigger sales workflows, update a document archive, or even trigger a 3rd party workflow. You're only limited by your imagination.
 
-Webhooks can be configured on a per user level, irrespective of whether your app is for a single user or multiple users. Once configured, they will be triggered each time a event occurs in the user's account. 
+### Types of webhooks
 
-**Register the webhook URL**
+**1. App level webhooks**
 
-Currently callbacks are in beta. Please contact pg@getsigneasy.com with details of your use case, to start using this feature. 
+You can use app level webhooks to be notified of events originating from only your app. This is useful if you want to be notified of document activity that was initiated from your integration/app. If you want to be notified about users that were created through your app, use app level webhooks. 
 
-### Events 
+Setting the app level webhook is currently under beta. Please reach out to pg@getsigneasy.com if you want this configured. 
+
+**2. Global webhooks**
+
+Global webhook URLs receive events from all sources (SignEasy web and mobile apps, integrations on 3rd party sites like Zoho & Outlook and even custom integrations). These webhooks can be used to set up automated workflows, eg. exporting all your signed & completed documents to Dropbox or to trigger SMS notifications to your document signers upon signature request initiation or to be used with tools like Zapier & IFTTT. 
+
+You will be able to set a global webhook URL for any user through our APIs. This API is currently under beta and limited access. Please contact pg@getsigneasy.com with details of your use case, to start using the API. 
+
+## Events 
 
 The following events trigger a callback to the webhook you have configured for your or your users account. 
 
