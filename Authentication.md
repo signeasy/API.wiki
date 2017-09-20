@@ -31,6 +31,13 @@ To request authorization for user's resources, redirect user to the
 ```
 https://api-ext.getsigneasy.com/oauth2/authorize?response_type=code&client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=SCOPE_STRING
 ```
+`Client ID` will be represented as `CLIENT_ID`
+
+`Client Secret` as `CLIENT_SECRET`
+
+`Redirect URL` will be represented as `REDIRECT_URI`
+
+`Scope` * [`Available Scopes`](https://github.com/signeasy/Himalaya-Doc-Writer/wiki/OAuth2-Scopes#oauth2-scopes).
 
 A prompt is presented to authorize the client application:
 ![alt Authorization page](https://s3.amazonaws.com/wiki.developer.getsigneasy.com/authorization.png)
