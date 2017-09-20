@@ -31,13 +31,7 @@ To request authorization for user's resources, redirect user to the
 ```
 https://api-ext.getsigneasy.com/oauth2/authorize?response_type=code&client_id=CLIENT_ID&redirect_uri=REDIRECT_URI&scope=SCOPE_STRING
 ```
-`CLIENT_ID`  use the provided `Client Id` 
- 
-`CLIENT_SECRET` use the provided `Client Secret`
-
-`REDIRECT_URI` will be the `Redirect url` provided during client creation 
-
-`Scope` will be [`Available Scopes`](https://github.com/signeasy/Himalaya-Doc-Writer/wiki/OAuth2-Scopes#oauth2-scopes) seperated by space
+`Scope` will have to be from the list of [`available scopes`](https://github.com/signeasy/Himalaya-Doc-Writer/wiki/OAuth2-Scopes#oauth2-scopes) separated by space
 
 Retain the `response_type` as `code`
 
