@@ -58,7 +58,7 @@ ${REDIRECT_URI}?error=access_denied
 #### Request authorization token
 Authorization grant code should be used by the client application to acquire an authorization token. Authorization token is the final token that can be used to make further API calls listed at (https://github.com/signeasy/Himalaya-Doc-Writer/wiki/API-Endpoints).
 
-A `POST` request at `https://api-ext.signeasy.io/oauth2/token` with the following query parameters should be used to acquire an authorization token:
+A `POST` request at `https://api-ext.getsigneasy.com/oauth2/token` with the following query parameters should be used to acquire an authorization token:
 * `client_id` - `CLIENT_ID`
 * `client_secret` - `CLIENT_SECRET`
 * `redirect_uri` - `REDIRECT_URI`
