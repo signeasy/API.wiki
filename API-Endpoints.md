@@ -15,12 +15,7 @@ This method is used to create a new account in SignEasy.
 
 **Fetching files**
 These methods will return a list of all the documents in the account.
-<!---
-your comment goes here
-and here
 - [GET /files](#get_files)
--->
-
 - [GET /files/original](#get_originals)
 - [GET /files/original/<:id>](#get_original)
 - [GET /files/signed](#get_signeds)
