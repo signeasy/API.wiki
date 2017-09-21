@@ -184,7 +184,7 @@ form fields -
 ---
 ### <a name="get_files"></a>GET /files
 
-Retrieves all the files of a user.
+Retrieves all the files of a user. Requires the authentication scope `files:read`.
 
 **Requires** -
 
