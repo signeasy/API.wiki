@@ -78,6 +78,15 @@ These APIs help you list Templates
 - [GET /library/template/](#list_templates)
 - [GET /library/template/<:id>/](#get_template_details)
 
+
+**Set Callback Urls**
+
+These APIs help you to programmatically manage the callback urls 
+
+- [GET /callback/urls/](#list_callback_urls)
+- [POST /callback/urls/](#add_callback_urls)
+- [DELETE /callback/urls/](#delete_callback_urls)
+
 ---
 ### API return codes
 
@@ -1455,4 +1464,100 @@ Lists the template corresponding to the template id provided.
 }
 
 ```
+---
+###  <a name="list_callback_urls"></a> GET /callback/urls/
 
+Lists all callback urls for the particular user and client
+
+**Requires** 
+- Authorization Header
+- Client ID : ``` X-Client-ID : 5igAbZSN2rIdsfMJ0dv8QTSF1ZwSWRtefq5sdfl (your client ID) ```
+
+*Success* - 200
+
+```json
+{
+    "callback_urls": [
+        "https://getsigneasy.in/1igo0sg1"
+    ]
+}
+```
+
+*Failures* - 400
+
+```json
+{
+    "error_msg": "wrong client id supplied"
+}
+```
+---
+###  <a name="add_callback_urls"></a> POST /callback/urls/
+
+Adds the callback urls for the particular user and client
+
+**Requires**
+- Authorization Header
+- Client ID : ``` X-Client-ID : 5igAbZSN2rIdsfMJ0dv8QTSF1ZwSWRtefq5sdfl (your client ID) ```
+
+Form fields or Query string
+- urls (str) - comma separated urls
+
+`POST /callback/urls/`
+
+*Success* - 200
+
+```json
+{
+    "callback_urls": [
+        "https://getsigneasy.in/1igo0sg1"
+    ]
+}
+```
+
+*Failures* - 400
+
+```json
+{
+    "error_msg": "wrong client id supplied"
+}
+```
+
+---
+###  <a name="delete_callback_urls"></a> DELETE /callback/urls/
+
+Deletes the callback urls for the particular user and client
+
+**Requires**
+- Authorization Header
+- Client ID : ``` X-Client-ID : 5igAbZSN2rIdsfMJ0dv8QTSF1ZwSWRtefq5sdfl (your client ID) ```
+
+Form fields or Query string
+- urls (str) - comma separated urls to be deleted
+
+`POST /callback/urls/`
+
+*Success* - 202
+
+```json
+{
+    "callback_urls": [
+        "https://getsigneasy.in/1igo0sg1"
+    ]
+}
+```
+
+*Failures* - 404
+
+```json
+{
+    "error_msg": "URL does not exist"
+}
+```
+
+*Failures* - 400
+
+```json
+{
+    "error_msg": "wrong client id supplied"
+}
+```
