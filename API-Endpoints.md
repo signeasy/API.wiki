@@ -1483,7 +1483,7 @@ Lists all callback urls for the particular user and client
 }
 ```
 
-*Failures* - 400
+*Failures* - 200
 
 ```json
 {
@@ -1514,7 +1514,7 @@ Form fields or Query string
 }
 ```
 
-*Failures* - 400
+*Failures* - 200
 
 ```json
 {
@@ -1546,7 +1546,7 @@ Form fields or Query string
 }
 ```
 
-*Failures* - 404
+*Failures* - 200
 
 ```json
 {
@@ -1554,7 +1554,7 @@ Form fields or Query string
 }
 ```
 
-*Failures* - 400
+*Failures* - 200
 
 ```json
 {
