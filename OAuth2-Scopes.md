@@ -22,6 +22,10 @@ Scopes defined by this implementation of OAuth2 provider are:
 
 * [`files:read`](#filesread)
 
+* [`template:manage`](#templatemanage)
+
+* [`webhooks:manage`](#webhooksmanage)
+
 A registered client application can request for any of the scopes mentioned.
 Grant request page presented to the user will list each of the scope with
 the description of the scope being requested by the client application.
@@ -93,4 +97,17 @@ POST /files/signed/<id>/delete
 ### `files:read`
 ```
 GET /files/
+```
+
+### `template:manage`
+```
+GET /library/template/
+GET /library/template/<int:id>/
+```
+
+### `webhooks:manage`
+```
+GET /callback/urls/
+POST /callback/urls/
+DELETE /callback/urls/
 ```
