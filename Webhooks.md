@@ -103,18 +103,22 @@ This event is triggered every time the user signs a document by themselves (incl
 Use the `id` and the [signed document download API](https://github.com/signeasy/Himalaya-Doc-Writer/wiki/API-Endpoints#download_file) to fetch the completed document.
 
 ```json
-{
-   "data":{
-      "owner_user_id":2
+{  
+   "data":{  
+      "pending_file":null,
+      "user_id":716389,
+      "name":"hello_05_Sep_2017-134723.pdf",
+      "checksum":"eaae8847ba4b579f0c404cc51ea4aa0a2b4cc828099ead9c8ff9c68f0abd4e38",
+      "created_time":1504619243,
+      "last_modified_time":1504619243,
+      "id":1105575
    },
-   "metadata":{
-      "event_type":"account.activated",
-      "event_user_id":2,
-      "client_id":null,
-      "event_user":"hilton@gmail.com"
+   "metadata":{  
+      "event_user":"jackbarb@gmail.com",
+      "event_type":"document.signed",
+      "client_id":null
    }
 }
-
 
 ```
 
