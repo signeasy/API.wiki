@@ -1016,7 +1016,7 @@ file - actual_file
 ---
 ### <a name="post_pending"></a>POST /files/pending
 
-Create a pending file. 
+Initiate a new signature request. 
 
 **Requires** - 
 
