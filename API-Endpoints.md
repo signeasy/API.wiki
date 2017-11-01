@@ -836,16 +836,14 @@ Status code - 204,
 
 ---
 ### <a name="put_signed"></a>PUT /files/signed/<:id>
-Rename a file. 
-
-Send in the new name as a form parameter. 
+Rename a file. Pass the new name as a form parameter. 
  
 form fields - 
 
 - name (str) - New name of the file (make sure you include extension of the file)
 
 
-`PUT /files/original/3114298`
+`PUT /files/signed/3114298`
 
 *Success* - 
 
