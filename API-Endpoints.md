@@ -416,7 +416,7 @@ Retrieve information about all the signed files of a user.
 ---
 ### <a name="get_signed"></a>GET /files/signed/<:int:signed_file_id>
 
-Retrieve information about a original file of a user with id `signed_file_id`
+Retrieve information about a signed file of a user with id `signed_file_id`
 
 `GET /files/signed/1085102`
 
