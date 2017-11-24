@@ -518,7 +518,9 @@ Note that this event is not fired for the automatic reminders the document signe
 
 This event is fired when all the signers in the signature request have signed the document and the signature request is now complete.
 
-The payload contains details of signing time and the new `id` of the completed document. Use this `id` to fetch/download the document using the [signed file download API](https://github.com/signeasy/Himalaya-Doc-Writer/wiki/API-Endpoints#download_file).
+The payload contains details of signing time and the new `signed_file_id` of the completed document. Use this `signed_file_id` to fetch/download the document using the [signed file download API](https://github.com/signeasy/Himalaya-Doc-Writer/wiki/API-Endpoints#download_file).
+
+Note that this signed file belongs to the sender's account. 
 
 ```json
 {
