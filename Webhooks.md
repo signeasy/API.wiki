@@ -514,7 +514,7 @@ Note that this event is not fired for the automatic reminders the document signe
 ```
 
 ---
-### <a name="rs_signer_completed"></a> RS sender completed
+### <a name="rs_signer_completed"></a> Request Signature Complete 
 
 This event is fired when all the signers in the signature request have signed the document and the signature request is now complete.
 
