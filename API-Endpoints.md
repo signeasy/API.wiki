@@ -1,108 +1,100 @@
-#####  Base URL 
-`https://api-ext.getsigneasy.com/v1`
-
-**Get User Information** 
-
-These methods will return the user information - name, email, plan type and other details
-
-- [GET /user](#get_user)
-
-**Create new User**
-
-This method is used to create a new account in SignEasy. 
-
-- [POST /user](#post_user)
-
-**Fetching files**
-These methods will return a list of all the documents in the account.
-- [GET /files](#get_files)
-- [GET /files/original](#get_originals)
-- [GET /files/original/<:id>](#get_original)
-- [GET /files/signed](#get_signeds)
-- [GET /files/signed/<:id>](#get_signed)
-- [GET /files/pending](#get_pendings)
-- [GET /files/pending/<:id>](#get_pending)
-
-**Fetch templates** 
-Use these methods to fetch templates in your account. 
-
-- [GET /library/template/](#list_templates)
-- [GET /library/template/<:id>/](#get_template_details)
-
-**Downloading files**
-Use these methods to download your documents 
-
-- [GET /files/original/<:id>/download/](#download_file)
-- [GET /files/signed/<:id>/download/](#download_file)
-- [GET /files/pending/<:id>/download/](#download_file)
-
-**Creating files**
-These methods help you to import documents into your account
-
-- [POST /files/original/](#post_original)
-
-**Updating files**
-These methods lets you rename your documents 
-
-- [PUT /files/original/<:id>](#put_original)
-- [PUT /files/signed/<:id>](#put_signed)
-
-**Deleting files**
-Delete your documents from your account. Your documents would be permanently deleted and this action is irreversible. 
-
-- [DELETE /files/original/<:id>](#delete_file) 
-- [DELETE /files/signed/<:id>](#delete_file) 
-- [DELETE /files/original/](#multi_delete_file) 
-- [DELETE /files/signed/](#multi_delete_file) 
-
-**Pending file Actions**
-These APIs help you to create and manage your signature requests
-
-- [POST /files/pending](#post_pending)
-- [POST /v4/files/pending/template/](#rs_from_template)
-- [GET /files/pending/status](#get_pending_status)
-- [POST /files/pending/<:id>/decline](#pending_decline)
-- [POST /files/pending/<:id>/cancel](#pending_cancel)
-- [POST /files/pending/<:id>/remind](#pending_remind)
-
-**Signing Actions**
-These APIs help you to manage your signature requests
-
-- [POST /signing/url/](#signing_url)
+### API Base URL 
+Base URL for all your API calls would be `https://api-ext.getsigneasy.com/v1`
 
 
-**Templates**
-
-These APIs help you list Templates
-
-- [GET /library/template/](#list_templates)
-- [GET /library/template/<:id>/](#get_template_details)
 
 
-**Set Callback Urls**
+### User APIs
 
-These APIs help you to programmatically manage the callback urls 
+| End Point  | Description |
+| ------------- | ------------- |
+|  [GET /user](#get_user)  | Fetch user information - name, email, account type and other user specific details |
+| [POST /user](#post_user) | Create a new SignEasy user account |
 
-- [GET /callback/urls/](#list_callback_urls)
-- [POST /callback/urls/](#add_callback_urls)
-- [DELETE /callback/urls/](#delete_callback_urls)
+
+### File APIs 
+
+| End point  | Description |
+| ------------- | ------------- |
+| [GET /files](#get_files) | Fetch __all__ kinds of documents in the user's account |
+
+
+### Original Documents 
+
+| End point  | Description |
+| ------------- | ------------- |
+| [GET /files/original](#get_originals) | Fetch all the original documents of the user |
+| [GET /files/original/<:id>](#get_original) | Retrieve a specific original document with id |
+| [GET /files/original/<:id>/download/](#download_file) | Download an original document with id |
+| [POST /files/original/](#post_original)| Import a new original document |
+| [PUT /files/original/<:id>](#put_original) | Rename an original document | 
+| [DELETE /files/original/<:id>](#delete_file)  | Delete an original document forever |
+
+
+### Completed Documents 
+
+| End point  | Description |
+| ------------- | ------------- |
+| [GET /files/signed](#get_signeds) | Fetch all the signed documents of the user |
+| [GET /files/signed/<:id>](#get_signed) | Retrieve a specific signed or completed document with id |
+| [GET /files/signed/<:id>/download/](#download_file) | Download a completed document with id |
+| [PUT /files/signed/<:id>](#put_signed)| Rename a completed document |
+| [DELETE /files/signed/<:id>](#delete_file) | Delete a completed document forever |
+
+### Pending Documents
+
+| End point  | Description |
+| ------------- | ------------- |
+| [GET /files/pending](#get_pendings) | Fetch all pending documents of the user |
+| [GET /files/pending/<:id>](#get_pending) | Retrieve a specific pending document with id |
+| [GET /files/pending/<:id>/download/](#download_file) | Download a pending document with id |
+| [POST /files/pending](#post_pending) | Initiate a new signature request |
+| [POST /files/pending/<:id>/decline](#pending_decline)| Decline a pending document or signature request |
+| [POST /files/pending/<:id>/cancel](#pending_cancel)| Void an existing signature request initiated by the user |
+| [POST /files/pending/<:id>/remind](#pending_remind) | Remind the signers of a signature request to sign the document |
+
+### Templates 
+
+| End point  | Description |
+| ------------- | ------------- |
+| [GET /library/template/](#list_templates) | Fetch all templates in the user's account | 
+| [GET /library/template/<:id>/](#get_template_details) | Retrieve a specific template with id |
+| [POST /v4/files/pending/template/](#rs_from_template) | Initiate a request signature from a template |
+
+### Signing Actions
+
+| End point  | Description |
+| ------------- | ------------- |
+| [POST /signing/url/](#signing_url)| Open an original document for signing - self sign or request signature |
+
+### Callback Urls 
+
+| End point  | Description |
+| ------------- | ------------- |
+| [GET /callback/urls/](#list_callback_urls) | Fetch  all the callback URLs your app will receive for a user |
+| [POST /callback/urls/](#add_callback_urls) | Configure a new callback URL for the user |
+| [DELETE /callback/urls/](#delete_callback_urls) | Delete a callback URL you had previously set |
 
 ---
+
 ### API return codes
 
-- 200 : On successful request
-- 201 : On successful update
-- 204 : On successful update or create, no response body 
-- 401 : On invalid credentials
-- 404 : For invalid APIs 
-- 405 : Method not allowed 
-- 500 : In case of any unhandled exception in the server
-```json
-{ "message": "Internal Server Error" }
-```
-- 503 : Service is down 
+You will usually receieve these following return codes on using the APIs. 
+
+| Status Code  | Description |
+| ------------- | ------------- |
+| 200 | Your API request was successful, but there could be errors |
+| 201 | Your API request was successful |
+| 204 | On successful update or create. There won't be a response body, only headers |
+| 401 | Authentication error. Your access tokens most likely expired please [generate new access tokens using the refresh token](#https://github.com/signeasy/API/wiki/Authentication#using-refresh-token)   |
+| 404 | The API you are using does not exist |
+| 405 | The HTTP method you are using is not supported for this API |
+| 500 | There was a server side exception, please issue a technical support ticket for assitance |
+| 503 | SignEasy API service is down, plesae issue a technical support ticket for assistance |
+
 
 ---
+
 ### <a name="get_user"></a> GET /user
 
 Retrieve information about a user.
