@@ -47,7 +47,6 @@ Base URL for all your API calls would be `https://api-ext.getsigneasy.com/v1`
 | ------------- | ------------- |
 | [GET /files/pending](#get_pendings) | Fetch all pending documents of the user |
 | [GET /files/pending/<:id>](#get_pending) | Retrieve a specific pending document with id |
-| [GET /files/pending/<:id>/download/](#download_file) | Download a pending document with id |
 | [POST /files/pending](#post_pending) | Initiate a new signature request |
 | [POST /files/pending/<:id>/decline](#pending_decline)| Decline a pending document or signature request |
 | [POST /files/pending/<:id>/cancel](#pending_cancel)| Void an existing signature request initiated by the user |
@@ -749,7 +748,7 @@ Fetch details of a particular template, identified by `id`.
 ```
 
 ---
-### <a name="download_file"></a>GET /files/(original/signed/pending)/<:id>/download/
+### <a name="download_file"></a>GET /files/(original/signed)/<:id>/download/
 
 Download the actual file contents of file with `id`
 
