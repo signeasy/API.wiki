@@ -8,48 +8,48 @@ Base URL for all your API calls would be `https://api-ext.getsigneasy.com/v1`
 
 | End Point  | Description |
 | ------------- | ------------- |
-|  [GET /user](#get_user)  | Fetch user information - name, email, account type and other user specific details |
-| [POST /user](#post_user) | Create a new SignEasy user account |
+|  [GET /user/](#get_user)  | Fetch user information - name, email, account type and other user specific details |
+| [POST /user/](#post_user) | Create a new SignEasy user account |
 
 
 ### File APIs 
 
 | End point  | Description |
 | ------------- | ------------- |
-| [GET /files](#get_files) | Fetch __all__ kinds of documents in the user's account |
+| [GET /files/](#get_files) | Fetch __all__ kinds of documents in the user's account |
 
 
 ### Original Documents 
 
 | End point  | Description |
 | ------------- | ------------- |
-| [GET /files/original](#get_originals) | Fetch all the original documents of the user |
-| [GET /files/original/<:id>](#get_original) | Retrieve a specific original document with id |
+| [GET /files/original/](#get_originals) | Fetch all the original documents of the user |
+| [GET /files/original/<:id>/](#get_original) | Retrieve a specific original document with id |
 | [GET /files/original/<:id>/download/](#download_file) | Download an original document with id |
 | [POST /files/original/](#post_original)| Import a new original document |
-| [PUT /files/original/<:id>](#put_original) | Rename an original document | 
-| [DELETE /files/original/<:id>](#delete_file)  | Delete an original document forever |
+| [PUT /files/original/<:id>/](#put_original) | Rename an original document | 
+| [DELETE /files/original/<:id>/](#delete_file)  | Delete an original document forever |
 
 
 ### Completed Documents 
 
 | End point  | Description |
 | ------------- | ------------- |
-| [GET /files/signed](#get_signeds) | Fetch all the signed documents of the user |
-| [GET /files/signed/<:id>](#get_signed) | Retrieve a specific signed or completed document with id |
+| [GET /files/signed/](#get_signeds) | Fetch all the signed documents of the user |
+| [GET /files/signed/<:id>/](#get_signed) | Retrieve a specific signed or completed document with id |
 | [GET /files/signed/<:id>/download/](#download_file) | Download a completed document with id |
-| [PUT /files/signed/<:id>](#put_signed)| Rename a completed document |
-| [DELETE /files/signed/<:id>](#delete_file) | Delete a completed document forever |
+| [PUT /files/signed/<:id>/](#put_signed)| Rename a completed document |
+| [DELETE /files/signed/<:id>/](#delete_file) | Delete a completed document forever |
 
 ### Pending Documents
 
 | End point  | Description |
 | ------------- | ------------- |
-| [GET /files/pending](#get_pendings) | Fetch all pending documents of the user |
-| [GET /files/pending/<:id>](#get_pending) | Retrieve a specific pending document with id |
-| [POST /files/pending](#post_pending) | Initiate a new signature request |
-| [POST /files/pending/<:id>/decline](#pending_decline)| Decline a pending document or signature request |
-| [POST /files/pending/<:id>/cancel](#pending_cancel)| Void an existing signature request initiated by the user |
+| [GET /files/pending/](#get_pendings) | Fetch all pending documents of the user |
+| [GET /files/pending/<:id>/](#get_pending) | Retrieve a specific pending document with id |
+| [POST /files/pending/](#post_pending) | Initiate a new signature request |
+| [POST /files/pending/<:id>/decline/](#pending_decline)| Decline a pending document or signature request |
+| [POST /files/pending/<:id>/cancel/](#pending_cancel)| Void an existing signature request initiated by the user |
 | [POST /files/pending/<:id>/remind](#pending_remind) | Remind the signers of a signature request to sign the document |
 
 ### Templates 
@@ -78,7 +78,7 @@ Base URL for all your API calls would be `https://api-ext.getsigneasy.com/v1`
 
 ### API return codes
 
-You will usually receieve these following return codes on using the APIs. 
+You will usually receive these following return codes on using the APIs. 
 
 | Status Code  | Description |
 | ------------- | ------------- |
@@ -171,7 +171,7 @@ form fields -
 }
 ```
 
-**Failures** - Status code will be 200 in these cases. 
+**Failures** - the Status code will be 200 in these cases. 
 
 - There is already an account with the provided email
 ```json
@@ -182,7 +182,7 @@ form fields -
 ```
 
 ---
-### <a name="get_files"></a>GET /files
+### <a name="get_files"></a>GET /files/
 
 Retrieves all the files of a user. Requires the authentication scope `files:read`.
 
@@ -190,7 +190,7 @@ Retrieves all the files of a user. Requires the authentication scope `files:read
 
 Authorization header.
 
-`GET /files`
+`GET /files/`
 
 *Success* - 
 
@@ -291,7 +291,7 @@ Authorization header.
 
 ---
 
-### <a name="get_originals"></a>GET /files/original
+### <a name="get_originals"></a>GET /files/original/
 
 Retrieve information about all the original file of a user.
 
@@ -332,7 +332,7 @@ Retrieve information about all the original file of a user.
 
 Retrieve information about a original file of a user with id `original_file_id`
 
-`GET /files/original/3114302`
+`GET /files/original/3114302/`
 
 *Success* -
 
@@ -347,7 +347,7 @@ Retrieve information about a original file of a user with id `original_file_id`
 
 
 ---
-### <a name="get_signeds"></a>GET /files/signed
+### <a name="get_signeds"></a>GET /files/signed/
 
 Retrieve information about all the signed files of a user. 
 
@@ -405,11 +405,11 @@ Retrieve information about all the signed files of a user.
 }
 ```
 ---
-### <a name="get_signed"></a>GET /files/signed/<:int:signed_file_id>
+### <a name="get_signed"></a>GET /files/signed/<:int:signed_file_id>/
 
 Retrieve information about a signed file of a user with id `signed_file_id`
 
-`GET /files/signed/1085102`
+`GET /files/signed/1085102/`
 
 *Success* -
 
@@ -449,7 +449,7 @@ Retrieve information about a signed file of a user with id `signed_file_id`
 }
 ```
 ---
-### <a name="get_pendings"></a>GET /files/pending
+### <a name="get_pendings"></a>GET /files/pending/
 
 Retrieve information about all the pending files of a user, including all the pending files where s/he is the owner and recipient
 This API returns a response irrespective of whether the pending file is complete, incomplete, canceled or recipient_declined. 
@@ -539,11 +539,11 @@ This API returns a response irrespective of whether the pending file is complete
 }
 ```
 ---
-### <a name="get_pending"></a>GET /files/pending/<:int:pending_file_id>
+### <a name="get_pending"></a>GET /files/pending/<:int:pending_file_id>/
 
 Retrieve information about a pending file of a user with id `pending_file_id`
 
-`GET /files/pending/69`
+`GET /files/pending/69/`
 
 *Success* -
 
@@ -790,7 +790,7 @@ Make sure you handle the compressed file body (gzip). You can request a decompre
 
 ---
 
-### <a name="put_original"></a>PUT /files/original/<:id>
+### <a name="put_original"></a>PUT /files/original/<:id>/
 
 Update a original file. Use this API to either rename an original file or update the contents of an original file. 
  
@@ -805,7 +805,7 @@ form fields -
 - file (actual file) - Actual file to be uploaded
 
 
-`PUT /files/original/631`
+`PUT /files/original/631/`
 
 with form fields - 
 
@@ -826,7 +826,7 @@ Status code - 204,
 ```
 
 ---
-### <a name="put_signed"></a>PUT /files/signed/<:id>
+### <a name="put_signed"></a>PUT /files/signed/<:id>/
 Rename a file. Pass the new name as a form parameter. 
  
 form fields - 
@@ -834,7 +834,7 @@ form fields -
 - name (str) - New name of the file (make sure you include extension of the file)
 
 
-`PUT /files/signed/3114298`
+`PUT /files/signed/3114298/`
 
 *Success* - 
 
@@ -853,14 +853,14 @@ Status code - 204, no response body.
 ---
 
 
-### <a name="delete_file"></a>DELETE /files/(original/signed)/<:id>
+### <a name="delete_file"></a>DELETE /files/(original/signed)/<:id>/
 Delete a file. 
 
 **Requires** 
 - Authorization Header
 
 
-`DELETE /files/original/3114298`
+`DELETE /files/original/3114298/`
 
 *Success* - 
 
@@ -897,7 +897,7 @@ Status code - 204, no response body.
 In both the cases, the execution stops and even the valid files are not deleted. 
 ---
 
-### <a name="post_consolidated_delete"></a>POST /files/delete
+### <a name="post_consolidated_delete"></a>POST /files/delete/
 Delete multiple files of any type at once. 
 
 **Requires** 
@@ -907,7 +907,7 @@ Form fields or Query string (Optional)
 - signed (comma separated list): list of signed file ids to be deleted, separated by commas
 - original (comma separated list): list of original file ids to be deleted, separated by commas
 
-`POST /files/delete`
+`POST /files/delete/`
 
 with original as 1085509, 1085510, 1085511
 
@@ -926,7 +926,7 @@ Status code - 204, no response body.
 In both the cases, the execution stops and even the valid files are not deleted. 
 ---
 
-### <a name="post_delete_file"></a>POST /files/(original/signed)/delete
+### <a name="post_delete_file"></a>POST /files/(original/signed)/delete/
 Delete multiple files at once. 
 
 **Requires** 
@@ -935,7 +935,7 @@ Delete multiple files at once.
 Form fields or Query string
 - id (comma separated list): list of ids to be deleted, separated by commas. 
 
-`POST /files/original/delete`
+`POST /files/original/delete/`
 
 with id as 234,253425,263634
 
@@ -957,7 +957,7 @@ Create a new original file
 - Authorization Header
 
 Form fields
-- name (str): Display name of the file (make sure you include extension of the file.)
+- name (str): Display name of the file (make sure you include the extension of the file.)
 - file (actual file): The actual file being imported
 
 **Optional**
@@ -965,7 +965,7 @@ Form fields
 - size (int): Size of the file being uploaded
 - rename_if_exists (bool): Use this flag, if you want to rename the imported document in case there is already one with the same name. Defaults to false and returns `filename_exists` error in a case where the document name already exists. 
 
-The file can be gzip compressed and uploaded to speed up the upload. Make sure you set the Content-Encoding header as 'gzip' for the server to recognize the compression. If you do not pass any Content-Encoding header, the server assumes a uncompressed file upload. 
+The file can be gzip compressed and uploaded to speed up the upload. Make sure you set the Content-Encoding header as 'gzip' for the server to recognize the compression. If you do not pass any Content-Encoding header, the server assumes an uncompressed file upload. 
 
 `POST /files/original/`
 with 
@@ -1003,7 +1003,7 @@ file - actual_file
 ```
 
 ---
-### <a name="post_pending"></a>POST /files/pending
+### <a name="post_pending"></a>POST /files/pending/
 
 Initiate a new signature request. 
 
@@ -1148,9 +1148,9 @@ JSON body - (Only JSON is supported in this API). Do not forget to set the Conte
 
 
 ---
-### <a name="pending_decline"></a>POST /files/pending/<:id>/decline
+### <a name="pending_decline"></a>POST /files/pending/<:id>/decline/
 
-API to be used for a recipient to decline signing a file. On success, an email to sent to the owner stating the same.
+API to be used for a recipient to decline signing a file. On success, an email is sent to the owner stating the same.
 
 Only the recipient of this pending file who has not yet finalized this file can perform this action.
 
@@ -1160,14 +1160,14 @@ Only the recipient of this pending file who has not yet finalized this file can 
 Form fields or Query string (Optional)
 - message (str) - Recipient can choose to send a message as to why they declined. `message` will be used, if present.
 
-`POST /files/pending/69/decline`
+`POST /files/pending/69/decline/`
 
 *Success* - 
 
 Status code - 204, no response body.
 
 ---
-### <a name="pending_cancel"></a>POST /files/pending/<:id>/cancel
+### <a name="pending_cancel"></a>POST /files/pending/<:id>/cancel/
 
 API to be used for an owner to cancel an existing pending file. An email will be sent to all recipients stating the same.
 
@@ -1179,7 +1179,7 @@ Only the pending file owner can perform this action.
 Form fields or Query string (Optional)
 - message (str) - Owner can choose to send a message as to why they canceled. `message` will be used, if present.
 
-`POST /files/pending/69/cancel`
+`POST /files/pending/69/cancel/`
 
 *Success* - 
 
@@ -1187,7 +1187,7 @@ Status code - 204, no response body.
 
 ---
 
-### <a name="pending_remind"></a>POST /files/pending/<:id>/remind
+### <a name="pending_remind"></a>POST /files/pending/<:id>/remind/
 
 API to be used for an owner to remind the next recipient to sign the document. If it is not ordered, then all recipients who have not signed will get the reminder.
 
@@ -1199,7 +1199,7 @@ Only the pending file owner can perform this action.
 Form fields or Query string (Optional)
 - message (str) - Owner can choose to send a message asking them to sign. If present, will be sent in the reminder email.
 
-`POST /files/pending/69/remind`
+`POST /files/pending/69/remind/`
 
 *Success* - 
 
@@ -1489,7 +1489,7 @@ Adds the callback urls for the particular user and client
 - Client ID : ``` X-Client-ID : 5igAbZSN2rIdsfMJ0dv8QTSF1ZwSWRtefq5sdfl (your client ID) ```
 
 Form fields or Query string
-- urls (str) - comma separated urls
+- urls (str) - comma-separated urls
 
 `POST /callback/urls/`
 
@@ -1521,7 +1521,7 @@ Deletes the callback urls for the particular user and client
 - Client ID : ``` X-Client-ID : 5igAbZSN2rIdsfMJ0dv8QTSF1ZwSWRtefq5sdfl (your client ID) ```
 
 Form fields or Query string
-- urls (str) - comma separated urls to be deleted
+- urls (str) - comma-separated urls to be deleted
 
 `POST /callback/urls/`
 
