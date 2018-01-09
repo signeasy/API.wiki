@@ -328,7 +328,7 @@ Retrieve information about all the original file of a user.
 
 
 ---
-### <a name="get_original"></a>GET /files/original/<:int:original_file_id>
+### <a name="get_original"></a>GET /files/original/<:int:original_file_id>/
 
 Retrieve information about a original file of a user with id `original_file_id`
 
