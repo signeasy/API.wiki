@@ -25,5 +25,5 @@ This document contains details on how to get started with integrating the APIs b
 ## Contact 
 
 1. API access assistance: http://lp.getsigneasy.com/api-request/
-2. Technical assistance: support@getsigneasy.com
+2. Technical assistance: api-dev@getsigneasy.com
 3. Sales enquiry: sales@getsigneasy.com
