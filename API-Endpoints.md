@@ -752,6 +752,9 @@ Fetch details of a particular template, identified by `id`.
 
 Download the actual file contents of file with `id`
 
+**Requires** 
+- Authorization Header
+
 **Optional**
 form fields - 
 
