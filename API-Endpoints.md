@@ -64,7 +64,7 @@ Base URL for all your API calls would be `https://api-ext.getsigneasy.com/v1`
 
 | End point  | Description |
 | ------------- | ------------- |
-| [POST /signing/url/](#signing_url)| Open an original document for signing - self sign or request signature |
+| [POST /v2/signing/url/](#signing_url)| Open an original document for signing - self sign or request signature |
 
 ### Callback Urls 
 
@@ -1271,7 +1271,7 @@ json body -
 
 ---
 
-### <a name="signing_url"></a>POST /signing/url/
+### <a name="signing_url"></a>POST /v2/signing/url/
 
 API to be used to get a link to sign an original document.
 
