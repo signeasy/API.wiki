@@ -65,7 +65,7 @@ A `POST` request at `https://api-ext.getsigneasy.com/oauth2/token` with the foll
 * `grant_type` - use `authorization_code` as the value for this parameter.
 * `code` - `GRANT_CODE`
 
-`Headers`
+##### Headers
 ```
 Accept: application/json
 ```
