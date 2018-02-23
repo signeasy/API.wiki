@@ -65,6 +65,10 @@ A `POST` request at `https://api-ext.getsigneasy.com/oauth2/token` with the foll
 * `grant_type` - use `authorization_code` as the value for this parameter.
 * `code` - `GRANT_CODE`
 
+`Headers`
+```
+Accept: application/json
+```
 Server responds with authorization token (`access_token`), scope for which token is applicable (`scope`), token type (`token_type`), duration after which token expires (`expires_in`) & refresh token (`refresh_token`). Sample output looks like:
 
 ```json
