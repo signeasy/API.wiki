@@ -58,7 +58,7 @@ Base URL for all your API calls would be `https://api-ext.getsigneasy.com/v1`
 | ------------- | ------------- |
 | [GET /library/template/](#list_templates) | Fetch all templates in the user's account | 
 | [GET /library/template/<:id>/](#get_template_details) | Retrieve a specific template with id |
-| [POST /v4/files/pending/template/](#rs_from_template) | Initiate a request signature from a template |
+| [POST /files/pending/template/](#rs_from_template) | Initiate a request signature from a template |
 
 ### Signing Actions
 
