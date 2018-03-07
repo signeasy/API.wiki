@@ -74,6 +74,13 @@ Base URL for all your API calls would be `https://api-ext.getsigneasy.com/v1`
 | [POST /callback/urls/](#add_callback_urls) | Configure a new callback URL for the user |
 | [DELETE /callback/urls/](#delete_callback_urls) | Delete a callback URL you had previously set |
 
+
+### Embedded Signing 
+
+| End point  | Description |
+| ------------- | ------------- |
+| [GET /pending/urls/<:id>](#list_pending_urls) | Fetches the pending file urls for all recipients for a embedded request signature flow  |
+
 ---
 
 ### API return codes
@@ -1553,3 +1560,46 @@ Form fields or Query string
     "error_msg": "wrong client id supplied"
 }
 ```
+
+###  <a name="list_pending_urls"></a> GET /pending/urls/<:id>
+
+Fetches the pending file urls for all recipients for a embedded request signature flow
+
+**Requires** 
+- Authorization Header
+
+*Success* - 200
+
+```json
+{  
+   "id":2232,
+   "name":"Health Insurance.pdf",
+   "pending_file_urls":[  
+      {  
+         "user_id":112334,
+         "url":"https://app.getsigneasy.com/signrequest?hash=01d9c13da88b449e8444177dd08ad830b2e304406f4439af30f66ff4c262acbc8bd6639c524bc2884cd4a14928a6d5"
+      },
+      {  
+         "user_id":112324,
+         "url":"https://app.getsigneasy.com/signrequest?hash=01dsdfa88b449e8444177dd08ad830b2e304406f4439af30f66ff4c262acbc8bd6639c524bc2884cd4a14928a6d5"
+      }
+   ]
+}
+```
+
+*Failures* - 401
+
+```json
+{
+    "error_msg": "unauthorized"
+}
+```
+
+*Failures* - 200
+
+```json
+{
+    "error_msg": "you don't have permission to access the pending file link"
+}
+```
+---
