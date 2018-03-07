@@ -48,70 +48,70 @@ GET /files/pending/<:id>/status
 ```
 POST /files/pending
 ```
-### `rs:update`
+### <a name="pendingupdate">`rs:update`
 ```
 POST /files/pending/<:id>/decline
 POST /files/pending/<:id>/cancel
 POST /files/pending/<:id>/remind
 ```
 
-### `rs:signingurl`
+### <a name="pendingsigningurl">`rs:signingurl`
 ```
 GET /files/pending/<pending_file_id>/signing/url
 ```
 
-### `original:read`
+### <a name="originalread">`original:read`
 ```
 GET /files/original
 GET /files/original/<id>
 GET /files/original/<id>/download
 ```
 
-### `original:create`
+### <a name="originalcreate">`original:create`
 ```
 POST /files/original
 ```
 
-### `original:update`
+### <a name="originalupdate">`original:update`
 ```
 PUT /files/original/<id>
 DELETE /files/original/<id>
 POST /files/original/<id>/delete
 ```
 
-### `signed:create`
+### <a name="signedcreate">`signed:create`
 ```
 GET /files/signed/
 GET /signing/url/
 
 ```
 
-### `signed:read`
+### <a name="signedread">`signed:read`
 ```
 GET /files/signed
 GET /files/signed/<id>
 GET /files/signed/<id>/download
 ```
 
-### `signed:update`
+### <a name="signedupdate">`signed:update`
 ```
 PUT /files/signed/<id>
 DELETE /files/signed/<id>
 POST /files/signed/<id>/delete
 ```
 
-### `files:read`
+### <a name="filesread">`files:read`
 ```
 GET /files/
 ```
 
-### `template:manage`
+### <a name="templatemanage">`template:manage`
 ```
 GET /library/template/
 GET /library/template/<int:id>/
 ```
 
-### `webhooks:manage`
+### <a name="webhooksmanage">`webhooks:manage`
 ```
 GET /callback/urls/
 POST /callback/urls/
