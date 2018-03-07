@@ -1562,37 +1562,31 @@ Form fields or Query string
 ```
 
 ---
-###  <a name="list_pending_urls"></a> GET /pending/urls/<:id>
+###  <a name="list_pending_urls"></a> GET /files/pending/<pending_file_id>/signing/url
 
-Fetches the pending file urls for all recipients for an embedded request signature flow
+Fetches the pending file url of a requested recipient for an embedded request signature flow
 
 **Requires** 
 - Authorization Header
 
+Query string
+- recipient_id - 24234545
+
 *Success* - 200
 
 ```json
-{  
-   "id":2232,
-   "name":"Health Insurance.pdf",
-   "pending_file_urls":[  
-      {  
-         "user_id":112334,
-         "url":"https://app.getsigneasy.com/signrequest?hash=01d9c13da88b449e8444177dd08ad830b2e304406f4439af30f66ff4c262acbc8bd6639c524bc2884cd4a14928a6d5"
-      },
-      {  
-         "user_id":112324,
-         "url":"https://app.getsigneasy.com/signrequest?hash=01dsdfa88b449e8444177dd08ad830b2e304406f4439af30f66ff4c262acbc8bd6639c524bc2884cd4a14928a6d5"
-      }
-   ]
+{
+	“url”: “https://app.getsigneasy.com/signrequest?hash=01d9c13da88b449e8444177dd08ad830b2e304406f4439af30f66ff4c262acbc8bd6639c524bc2884cd4a14928a6d5”
 }
+
 ```
 
 *Failures* - 401
 
 ```json
 {
-    "error_msg": "unauthorized"
+	 "message": "Unauthorized",
+	 "error_code": "unauthorized_resource"
 }
 ```
 
@@ -1600,7 +1594,8 @@ Fetches the pending file urls for all recipients for an embedded request signatu
 
 ```json
 {
-    "error_msg": "you don't have permission to access the pending file link"
+	“error_code”: “rs_canceled” | “rs_declined” | “rs_complete” | “not_allowed”, 
+	“message”: The request signature has been modified. 
 }
 ```
 ---
