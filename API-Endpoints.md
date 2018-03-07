@@ -1561,9 +1561,10 @@ Form fields or Query string
 }
 ```
 
+---
 ###  <a name="list_pending_urls"></a> GET /pending/urls/<:id>
 
-Fetches the pending file urls for all recipients for a embedded request signature flow
+Fetches the pending file urls for all recipients for an embedded request signature flow
 
 **Requires** 
 - Authorization Header
