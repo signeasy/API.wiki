@@ -11,6 +11,7 @@ Scopes defined by this implementation of OAuth2 provider are:
 * [`rs:read`](#pendingread)
 * [`rs:create`](#pendingcreate)
 * [`rs:update`](#pendingupdate)
+* [`rs:signingurl`](#pendingsigningurl)
 
 * [`original:read`](#originalread)
 * [`original:create`](#originalcreate)
@@ -52,6 +53,11 @@ POST /files/pending
 POST /files/pending/<:id>/decline
 POST /files/pending/<:id>/cancel
 POST /files/pending/<:id>/remind
+```
+
+### `rs:signingurl`
+```
+GET /files/pending/<pending_file_id>/signing/url
 ```
 
 ### `original:read`
