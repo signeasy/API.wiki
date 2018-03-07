@@ -60,11 +60,6 @@ Base URL for all your API calls would be `https://api-ext.getsigneasy.com/v1`
 | [GET /library/template/<:id>/](#get_template_details) | Retrieve a specific template with id |
 | [POST /files/pending/template/](#rs_from_template) | Initiate a request signature from a template |
 
-### Signing Actions
-
-| End point  | Description |
-| ------------- | ------------- |
-| [POST /v2/signing/url/](#signing_url)| Open an original document for signing - self sign or request signature |
 
 ### Callback Urls 
 
@@ -74,8 +69,13 @@ Base URL for all your API calls would be `https://api-ext.getsigneasy.com/v1`
 | [POST /callback/urls/](#add_callback_urls) | Configure a new callback URL for the user |
 | [DELETE /callback/urls/](#delete_callback_urls) | Delete a callback URL you had previously set |
 
+### Embedded Sending and Self-Signing
 
-### Embedded Signing 
+| End point  | Description |
+| ------------- | ------------- |
+| [POST /v2/signing/url/](#signing_url)| Open an original document for signing - self sign or request signature |
+
+### Embedded Signature Request Signing 
 
 | End point  | Description |
 | ------------- | ------------- |
