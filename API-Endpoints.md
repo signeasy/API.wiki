@@ -1594,8 +1594,8 @@ Query string
 
 ```json
 {
-	"error_code": "rs_canceled" | "rs_declined" | "rs_complete" | "not_allowed", 
-	"message": "The pending file has been modified". 
+	"error_code": "rs_canceled/rs_declined/rs_complete/not_allowed", 
+	"message": "The pending file has been modified"
 }
 ```
 ---
