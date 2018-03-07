@@ -1564,7 +1564,7 @@ Form fields or Query string
 ---
 ###  <a name="list_pending_urls"></a> GET /files/pending/<pending_file_id>/signing/url
 
-Fetches the pending file url of a requested recipient for an embedded request signature flow
+Get the signing link for a signer of a particular signature request. You can use this link to get documents signed on your own website or mobile app. 
 
 **Requires** 
 - Authorization Header
@@ -1585,8 +1585,8 @@ Query string
 
 ```json
 {
-	 "message": "Unauthorized",
-	 "error_code": "unauthorized_resource"
+	 "error_code": "unauthorized_resource",
+	 "message": "Unauthorized"
 }
 ```
 
