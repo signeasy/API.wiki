@@ -79,7 +79,7 @@ Base URL for all your API calls would be `https://api-ext.getsigneasy.com/v1`
 
 | End point  | Description |
 | ------------- | ------------- |
-| [GET /files/pending/<pending_file_id>/signing/url](#list_pending_urls) | Fetches the pending file urls for all recipients for a embedded request signature flow  |
+| [GET /files/pending/<pending_file_id>/signing/url](#list_pending_urls) | Get the signing link for a signer of a signature request  |
 
 ---
 
