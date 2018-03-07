@@ -79,7 +79,7 @@ Base URL for all your API calls would be `https://api-ext.getsigneasy.com/v1`
 
 | End point  | Description |
 | ------------- | ------------- |
-| [GET /pending/urls/<:id>](#list_pending_urls) | Fetches the pending file urls for all recipients for a embedded request signature flow  |
+| [GET /files/pending/<pending_file_id>/signing/url](#list_pending_urls) | Fetches the pending file urls for all recipients for a embedded request signature flow  |
 
 ---
 
@@ -1576,7 +1576,7 @@ Query string
 
 ```json
 {
-	“url”: “https://app.getsigneasy.com/signrequest?hash=01d9c13da88b449e8444177dd08ad830b2e304406f4439af30f66ff4c262acbc8bd6639c524bc2884cd4a14928a6d5”
+	"url": “https://app.getsigneasy.com/signrequest?hash=01d9c13da88b449e8444177dd08ad830b2e304406f4439af30f66ff4c262acbc8bd6639c524bc2884cd4a14928a6d5”
 }
 
 ```
@@ -1594,8 +1594,8 @@ Query string
 
 ```json
 {
-	“error_code”: “rs_canceled” | “rs_declined” | “rs_complete” | “not_allowed”, 
-	“message”: The request signature has been modified. 
+	"error_code": "rs_canceled" | "rs_declined" | "rs_complete" | "not_allowed", 
+	"message": The request signature has been modified. 
 }
 ```
 ---
