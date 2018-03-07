@@ -961,7 +961,7 @@ Status code - 204, no response body.
 
 ### <a name="post_original"></a>POST /files/original/
 
-Create a new original file
+Import a new document into SignEasy to open it for signing (either yourself or requesting signatures). 
 
 **Requires**
 - Authorization Header
