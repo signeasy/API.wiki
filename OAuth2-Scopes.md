@@ -31,20 +31,20 @@ A registered client application can request for any of the scopes mentioned.
 Grant request page presented to the user will list each of the scope with
 the description of the scope being requested by the client application.
 
-### `user:read`
+### <a name="userread">`user:read`
 ```
 GET /user
 GET /user/
 ```
 
-### `rs:read`
+### <a name="pendingread">`rs:read`
 ```
 GET /files/pending
 GET /files/pending/<id>
 GET /files/pending/<:id>/download/
 GET /files/pending/<:id>/status
 ```
-### `rs:create`
+### <a name="pendingcreate">`rs:create`
 ```
 POST /files/pending
 ```
