@@ -1576,7 +1576,7 @@ Query string
 
 ```json
 {
-	"url": “https://app.getsigneasy.com/signrequest?hash=01d9c13da88b449e8444177dd08ad830b2e304406f4439af30f66ff4c262acbc8bd6639c524bc2884cd4a14928a6d5”
+	"url": "https://app.getsigneasy.com/signrequest?hash=01d9c13da88b449e8444177dd08ad830b2e304406f4439af30f66ff4c262acbc8bd6639c524bc2884cd4a14928a6d5"
 }
 
 ```
@@ -1595,7 +1595,7 @@ Query string
 ```json
 {
 	"error_code": "rs_canceled" | "rs_declined" | "rs_complete" | "not_allowed", 
-	"message": The request signature has been modified. 
+	"message": "The pending file has been modified". 
 }
 ```
 ---
