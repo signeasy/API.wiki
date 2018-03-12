@@ -1570,7 +1570,7 @@ Get the signing link for a signer of a particular signature request. You can use
 - Authorization Header
 
 Query string
-- recipient_id - 24234545
+- email - john.doe@gmail.com
 
 *Success* - 200
 
