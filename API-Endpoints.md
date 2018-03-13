@@ -79,7 +79,7 @@ Base URL for all your API calls would be `https://api-ext.getsigneasy.com/v1`
 
 | End point  | Description |
 | ------------- | ------------- |
-| [GET /files/pending/<pending_file_id>/signing/url](#list_pending_urls) | Get the signing link for a signer of a signature request  |
+| [POST /files/pending/<pending_file_id>/signing/url](#list_pending_urls) | Get the signing link for a signer of a signature request  |
 
 ---
 
@@ -1562,14 +1562,14 @@ Form fields or Query string
 ```
 
 ---
-###  <a name="list_pending_urls"></a> GET /files/pending/<pending_file_id>/signing/url
+###  <a name="list_pending_urls"></a> POST /files/pending/<pending_file_id>/signing/url
 
 Get the signing link for a signer of a particular signature request. You can use this link to get documents signed on your own website or mobile app. 
 
 **Requires** 
 - Authorization Header
 
-Query string
+Form Field
 - recipient_email - john.doe@gmail.com(url encoded)
 
 *Success* - 200
