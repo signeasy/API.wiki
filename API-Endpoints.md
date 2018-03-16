@@ -1057,20 +1057,11 @@ JSON - (Only JSON is supported in this API). Do not forget to set the Content-Ty
             "email": "pg+cc1@getsigneasy.com",
             "first_name": "P",
             "last_name": "ரூம் சர்வீஸ்"
-        },
-        {
-            "email": "pg+cc2@getsigneasy.com",
-            "first_name": "P",
-            "last_name": "ரூம் சர்வீஸ்"
-        },
-        {
-            "email": "pg+cc3@getsigneasy.com",
-            "first_name": "P",
-            "last_name": "ரூம் சர்வீஸ்"
         }
     ],
     "platform" : "webapp",
-    "app_version": "4.0.0.1"
+    "app_version": "4.0.0.1",
+    "embedded_signing": 0
 }
 ```
 
