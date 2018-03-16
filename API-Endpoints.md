@@ -1031,7 +1031,7 @@ JSON - (Only JSON is supported in this API). Do not forget to set the Content-Ty
 
 - message(str) - If the owner has specified a message along with the request.
 - cc (json) - List of emails to be cced in this format - `[{"email": "pg@getsigneasy.com", "first_name": "P", "last_name": "ரூம் சர்வீஸ்"}, {"email": "abc@getsigneasy.com", "first_name": "A", "last_name": "BC"}]`
-
+- embedded_signing (bool) - If this signature request should be enabled for use in embedded signing. 
 
 `POST /files/pending/` with request body - 
 
