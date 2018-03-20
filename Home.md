@@ -13,6 +13,7 @@ The API enables you to -
 
 ## Authentication
 1. oAuth2: For multi-user integrations
+2. Single user oAuth2: For single-user integrations 
 
 ## Getting Started
 The API platform is currently under private beta. If you are interested in using the APIs for your application on production, please reach out to us [here](http://lp.getsigneasy.com/api-request/) and you will receive priority technical assistance for your integrations. 
