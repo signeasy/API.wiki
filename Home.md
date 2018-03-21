@@ -4,12 +4,13 @@ SignEasy APIs offers a seamless way to manage your account and request signature
 
 The API enables you to - 
 * Request signatures on your documents 
-* Open documents to sign or send documents out for signature within your own app 
+* Open documents to sign or send documents out for signature within your own app or website 
 * Import new documents into your account
 * Download your original and signed documents
+* Get documents signed on your own app or website
 * Take actions on your pending signature requests
 * Be notified about changes to your signature requests via webhooks 
-* Be notified about new signed documents via webhooks. 
+* Be notified about new signed documents via webhooks 
 
 ## Authentication
 1. oAuth2: For multi-user integrations
