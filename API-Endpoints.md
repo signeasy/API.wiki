@@ -968,7 +968,7 @@ Import or upload a new document into SignEasy to open it for signing (either you
 
 Form fields
 - name (str): Display name of the file (make sure you include the extension of the file.)
-- file (actual file): The actual file being imported
+- file (actual file): The actual file being imported or uploaded. 
 
 **Optional**
 
