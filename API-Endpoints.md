@@ -26,7 +26,7 @@ Base URL for all your API calls would be `https://api-ext.getsigneasy.com/v1`
 | [GET /files/original/](#get_originals) | Fetch all the original documents of the user |
 | [GET /files/original/<:id>/](#get_original) | Retrieve a specific original document with id |
 | [GET /files/original/<:id>/download/](#download_file) | Download an original document with id |
-| [POST /files/original/](#post_original)| Import a new original document |
+| [POST /files/original/](#post_original)| Import or upload a new original document |
 | [PUT /files/original/<:id>/](#put_original) | Rename an original document | 
 | [DELETE /files/original/<:id>/](#delete_file)  | Delete an original document forever |
 
@@ -961,7 +961,7 @@ Status code - 204, no response body.
 
 ### <a name="post_original"></a>POST /files/original/
 
-Import a new document into SignEasy to open it for signing (either yourself or requesting signatures). 
+Import or upload a new document into SignEasy to open it for signing (either yourself or requesting signatures). 
 
 **Requires**
 - Authorization Header
