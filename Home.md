@@ -9,8 +9,8 @@ The API enables you to -
 * Download your original and signed documents
 * Get documents signed on your own app or website
 * Take actions on your pending signature requests
-* Be notified about changes to your signature requests via webhooks 
-* Be notified about new signed documents via webhooks 
+* Be notified of changes to your signature requests via webhooks 
+* Be notified of new signed documents via webhooks 
 
 ## Authentication
 1. oAuth2: For multi-user integrations
