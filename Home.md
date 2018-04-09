@@ -1,6 +1,6 @@
 # SignEasy API Platform 
 
-SignEasy APIs offers a seamless way to manage your account and request signatures on your documents. The API follows the REST protocol and is available on HTTPS only.
+SignEasy APIs offers a seamless way to sign or send documents for signature. You can also manage your account and use webhooks to be notified of any changes to your documents. The API follows the REST protocol and is available on HTTPS only.
 
 The API enables you to - 
 * Request signatures on your documents 
