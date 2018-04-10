@@ -1107,6 +1107,9 @@ Headers -
 
 JSON body - (Only JSON is supported in this API). Do not forget to set the Content-Type header as `application/json`
 
+Optional parameter
+- embedded_signing (bool) - If this signature request should be enabled for use in embedded signing.
+
 ```json
 
 {
