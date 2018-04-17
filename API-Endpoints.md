@@ -1,5 +1,5 @@
 ### API Base URL 
-Base URL for all your API calls would be `https://api-ext.getsigneasy.com/v1`
+Base URL for all your API calls would be `https://api-ext.getsigneasy.com/v1/`
 
 
 
