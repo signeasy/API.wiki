@@ -1,3 +1,10 @@
+We now have a new home for SignEasy API documentation - docs.getsigneasy.com
+
+Please head over there for more detailed and up-to-date documentation. 
+
+***
+
+
 # SignEasy API Platform 
 
 SignEasy APIs offers a seamless way to sign or send documents for signature. You can also manage your account and use webhooks to be notified of any changes to your documents. The API follows the REST protocol and is available on HTTPS only.
